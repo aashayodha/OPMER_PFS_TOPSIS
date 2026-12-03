@@ -1,0 +1,31 @@
+# Histórico de versões
+
+O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o
+[Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+## [2.1.0] — 2026-12-03
+
+### Adicionado
+- **Sinais de alarme** (regra de segurança baseada no NEWS2): pacientes com qualquer sinal de alarme
+  vão para o início da fila; a posição só pelo Csi continua visível.
+- **Pesquisa de satisfação anônima e voluntária** (satisfação geral + escala SUS), com convite não modal
+  depois do uso.
+- **Métricas de uso anônimas** (contagens por dia, sem IP nem identificador) e **painel dos autores**
+  protegido por senha, com exportação em CSV.
+- Página **Privacidade**.
+- **Exemplo com 300 pacientes simulados** (60 por nível de consciência), meramente ilustrativo.
+- Mapa de dispersão interativo (clique ou teclado), com cores seguras para daltonismo (RdYlBu).
+- Oito idiomas: português (padrão), inglês, italiano, espanhol, francês, russo, árabe e chinês.
+- Seções sobre classificação regulatória (SaMD), aprovação ética, apoio CAPES e ferramentas usadas
+  na construção (Google Colab, Flask, Claude Code).
+- Arquivos para publicação: `wsgi.py`, `Dockerfile`, guia em `docs/PUBLICAR.md`.
+
+### Alterado
+- Interface refeita em **Flask** (antes Streamlit), acessível segundo a WCAG 2.2 AA; o cálculo
+  continua todo em Python, em `opmer/nucleo`.
+
+### Removido
+- Amostra de pacientes reais e o aplicativo Streamlit antigo (ficam no repositório anterior).
+
+## [2.0.0] — 2025
+- Primeira versão pública em Streamlit.

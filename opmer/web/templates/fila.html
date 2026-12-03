@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block titulo %}{{ _('Fila de prioridade') }}{% endblock %}
+{% block conteudo %}
+<h1>{{ _('Fila de prioridade') }}</h1>
+
+{% if not av.resultados %}
+  <p>{{ _('Nenhum paciente registrado. <a href="{url}">Registre os sinais vitais e o nível de consciência</a> para montar a fila.', url=url_for('pacientes')) }}</p>
+{% elif not av.comparavel %}
+  <p class="aviso aviso--info">{{ _('A fila compara os pacientes entre si: é preciso registrar
+  <strong>pelo menos dois pacientes com sinais vitais diferentes</strong>.') }}
+  <a href="{{ url_for('pacientes') }}">{{ _('Registrar outro paciente') }}</a>.</p>
+{% else %}
+  {% set primeiro = av.resultados[0] %}
+  <p class="lead">{{ _('Atender primeiro: <strong><a href="{url}">{id}</a></strong> — estado geral <strong>{estado}</strong>, {risco}.',
+     url=url_for('detalhe', pid=primeiro.paciente.id), id=primeiro.paciente.id,
+     estado=_(primeiro.estado_geral), risco=_(primeiro.risco)) }}
+     {% if primeiro.alertas %}<br><span class="alarme">{{ _('Sinal de alarme:') }} {{ textos_alarme(primeiro)|join('; ') }}.</span>{% endif %}</p>
+
+  {% set com_alarme = av.resultados|selectattr('alertas')|list %}
+  {% if com_alarme %}
+  <div class="aviso aviso--alarme">
+    <h2>{{ _('Sinais de alarme') }}</h2>
+    <p>{{ _('{n} paciente(s) com sinal de alarme foram para o início da fila, mesmo com Csi maior. Entre eles, vale a ordem do Csi. <a href="{url}">Veja os critérios</a>.', n=com_alarme|length, url=url_for('metodo') ~ '#alarmes') }}</p>
+  </div>
+  {% endif %}
+
+  {% if alertas %}
+  <div class="aviso aviso--info">
+    <h2>{{ _('Valores além do limite do modelo') }}</h2>
+    <ul>{% for a in alertas %}<li>{{ a }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  <div class="tabela-rolavel" role="region" aria-labelledby="cap-fila" tabindex="0">
+    <table class="fila">
+      <caption id="cap-fila">{{ _('Ordem de atendimento de {n} pacientes: a posição 1 é a mais urgente', n=av.resultados|length) }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ _('Posição') }}</th>
+          <th scope="col">{{ _('Paciente') }}</th>
+          <th scope="col">{{ _('Sinal de alarme') }}</th>
+          <th scope="col">{{ _('Estado geral') }} <span class="th-unidade">μ</span></th>
+          <th scope="col">{{ _('Risco de piora') }} <span class="th-unidade">ν</span></th>
+          <th scope="col">{{ _('Incerteza') }} <span class="th-unidade">η</span></th>
+          <th scope="col"><abbr title="{{ _('Coeficiente de proximidade relativa') }}">Csi (ξ)</abbr></th>
+          {% if com_alarme %}<th scope="col">{{ _('Posição pelo Csi') }}</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in av.resultados %}
+        <tr>
+          <td class="posicao">{% if r.posicao %}{{ _('{n}º', n=r.posicao) }}{% else %}—{% endif %}</td>
+          <th scope="row"><a href="{{ url_for('detalhe', pid=r.paciente.id) }}">{{ r.paciente.id }}<span class="sr">{{ _(', ver detalhes') }}</span></a></th>
+          <td>{% if r.alertas %}<span class="alarme"><span aria-hidden="true">◆ </span>{{ textos_alarme(r)|join('; ') }}</span>{% else %}<span aria-hidden="true">—</span><span class="sr">{{ _('nenhum') }}</span>{% endif %}</td>
+          <td>{{ _(r.estado_geral)|capitalize }} <span class="valor">({{ r.mu|br }})</span></td>
+          <td>{{ _(r.risco)|capitalize }} <span class="valor">({{ r.nu|br }})</span></td>
+          <td>{{ _(r.incerteza)|capitalize }} <span class="valor">({{ r.eta|br }})</span></td>
+          <td class="num">{{ r.csi|br }}</td>
+          {% if com_alarme %}<td class="posicao">{% if r.posicao_csi %}{{ _('{n}º', n=r.posicao_csi) }}{% else %}—{% endif %}</td>{% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="acoes">
+    <a class="botao" href="{{ url_for('exportar_fila') }}" download>{{ _('Baixar a fila em CSV') }}</a>
+    <a class="botao botao--secundario" href="{{ url_for('mapa') }}">{{ _('Ver mapa de dispersão') }}</a>
+  </p>
+
+  <details class="saiba-mais">
+    <summary>{{ _('Como ler esta fila') }}</summary>
+    <ul>
+      <li>{{ _('<strong>Sinais de alarme vêm primeiro.</strong> Um paciente com qualquer sinal de alarme (os valores que recebem a pontuação máxima no NEWS2) vai para o início da fila, mesmo com Csi maior. A coluna "Posição pelo Csi" mostra a posição que ele teria só pelo cálculo.') }}</li>
+      <li>{{ _('Fora isso, a ordem vem do <strong>Csi (ξ)</strong>, entre 0 e 1. <strong>Quanto menor o Csi,
+        mais perto o paciente está da pior situação do grupo</strong> e mais cedo deve ser atendido.') }}</li>
+      <li>{{ _('A comparação é <strong>relativa ao grupo atual</strong>: ao registrar, corrigir ou
+        excluir um paciente, a fila inteira é recalculada.') }}</li>
+      <li>{{ _('Empates recebem a mesma posição.') }}</li>
+      <li>{{ _('As colunas μ, ν e η mostram, entre 0 e 1, o quanto os sinais estão normais,
+        críticos ou incertos. <a href="{url}">Entenda o cálculo</a>.', url=url_for('metodo')) }}</li>
+    </ul>
+  </details>
+
+  <details class="saiba-mais">
+    <summary>{{ _('Pontos de referência deste grupo (SIP e SIN)') }}</summary>
+    <table>
+      <caption>{{ _('Melhor e pior combinação encontradas entre os pacientes atuais') }}</caption>
+      <thead><tr><th scope="col">{{ _('Referência') }}</th><th scope="col">{{ _('Positivo μ') }}</th><th scope="col">{{ _('Negativo ν') }}</th><th scope="col">{{ _('Neutro η') }}</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">{{ _('Solução Ideal Positiva (melhor caso)') }}</th>{% for v in av.referencias.sip %}<td class="num">{{ v|br }}</td>{% endfor %}</tr>
+        <tr><th scope="row">{{ _('Solução Ideal Negativa (pior caso)') }}</th>{% for v in av.referencias.sin %}<td class="num">{{ v|br }}</td>{% endfor %}</tr>
+      </tbody>
+    </table>
+  </details>
+{% endif %}
+{% endblock %}

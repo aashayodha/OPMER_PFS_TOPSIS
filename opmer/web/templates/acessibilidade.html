@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block titulo %}{{ _('Acessibilidade') }}{% endblock %}
+{% block conteudo %}
+<h1>{{ _('Declaração de acessibilidade') }}</h1>
+
+<p class="lead">{{ _('Esta ferramenta foi projetada para ser usada por qualquer pessoa,
+inclusive com leitor de tela, apenas pelo teclado, com ampliação de tela ou com
+dificuldades de atenção. A referência é a WCAG 2.2, nível AA, com as recomendações
+de acessibilidade cognitiva do W3C (COGA).') }}</p>
+
+<section aria-labelledby="recursos">
+  <h2 id="recursos">{{ _('O que você pode fazer') }}</h2>
+  <ul>
+    <li>{{ _('<strong>Mudar o tamanho do texto, ativar alto contraste ou ampliar o espaçamento</strong>
+      em "Preferências de leitura", no topo de todas as páginas.') }}</li>
+    <li>{{ _('<strong>Escolher o idioma</strong> no menu "Idioma", no topo de todas as páginas.
+      O português do Brasil é o idioma original; os demais são traduções automáticas.') }}</li>
+    <li>{{ _('<strong>Navegar só pelo teclado</strong>: Tab avança, Shift+Tab volta. O primeiro
+      Tab leva ao link "Ir para o conteúdo principal".') }}</li>
+    <li>{{ _('<strong>Recarregar sem perder o que digitou</strong>: o formulário guarda um
+      rascunho nesta aba até você salvar. O rascunho some quando a aba é fechada.') }}</li>
+    <li>{{ _('<strong>Ler o gráfico em forma de tabela</strong>: o mapa de dispersão sempre
+      vem acompanhado da tabela com os mesmos dados.') }}</li>
+    <li>{{ _('<strong>Usar o mapa de dispersão pelo mouse ou pelo teclado</strong>: clique em um ponto, ou chegue ao mapa com Tab e use as setas, para ver o resumo do paciente. O resumo aparece ao lado do ponto, não bloqueia a página e fecha com Esc. A cor dos pontos (do vermelho ao azul, pelo Csi) sempre vem acompanhada do mesmo dado em texto.') }}</li>
+    <li>{{ _('<strong>Baixar a fila em CSV</strong> para abrir em planilha ou leitor de tela.') }}</li>
+  </ul>
+</section>
+
+<section aria-labelledby="eixos">
+  <h2 id="eixos">{{ _('Como a carga cognitiva foi tratada') }}</h2>
+  <p>{{ _('O projeto seguiu os quatro eixos de acessibilidade cognitiva para pessoas com TDAH
+  propostos por Silva et al. (2026):') }}</p>
+  <dl>
+    <dt>{{ _('1. Menos ruído visual') }}</dt>
+    <dd>{{ _('Sem janelas sobrepostas (modais) ou pop-ups: confirmações abrem em página
+      própria. Contraste mínimo de 4,5:1. Cor nunca é a única forma de informar.
+      Informações técnicas ficam recolhidas em "Detalhes".') }}</dd>
+    <dt>{{ _('2. Controle de movimento') }}</dt>
+    <dd>{{ _('Não há animações, carrosséis nem mídia com reprodução automática. A preferência
+      do sistema por movimento reduzido é respeitada.') }}</dd>
+    <dt>{{ _('3. Layout previsível') }}</dt>
+    <dd>{{ _('Cabeçalho, menu, conteúdo e rodapé na mesma ordem em todas as páginas. Todos
+      os botões e links têm texto que diz o que fazem.') }}</dd>
+    <dt>{{ _('4. Progresso visível') }}</dt>
+    <dd>{{ _('Um indicador mostra em qual etapa da triagem você está (registrar, ver a fila,
+      analisar um paciente). Os dados digitados não se perdem em caso de erro.') }}</dd>
+  </dl>
+</section>
+
+<section aria-labelledby="limites">
+  <h2 id="limites">{{ _('Limitações conhecidas') }}</h2>
+  <ul>
+    <li>{{ _('A ferramenta ainda não foi testada com pessoas usuárias com deficiência ou com
+      TDAH. Essa validação está prevista ("Nada sobre nós, sem nós").') }}</li>
+    <li>{{ _('A tabela de pacientes registrados tem muitas colunas; em telas estreitas, ela
+      rola na horizontal (com foco pelo teclado).') }}</li>
+    <li>{{ _('As traduções foram feitas automaticamente e ainda não foram revisadas por
+      falantes nativos. Em caso de dúvida, vale o texto em português.') }}</li>
+  </ul>
+</section>
+
+<section aria-labelledby="contato">
+  <h2 id="contato">{{ _('Encontrou uma barreira?') }}</h2>
+  <p>{{ _('Conte para a equipe pela página <a href="{url}">Autores</a>,
+  dizendo a página, o que tentou fazer e a tecnologia assistiva usada.', url=url_for('autores')) }}</p>
+</section>
+{% endblock %}

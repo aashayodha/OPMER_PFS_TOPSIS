@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block titulo %}Painel dos autores{% endblock %}
+{% block conteudo %}
+<h1>Painel dos autores</h1>
+<p class="lead">Dados anônimos: contagens por dia e respostas da pesquisa, sem IP, horário ou identificador.</p>
+
+<nav class="sumario" aria-labelledby="nesta-pagina">
+  <h2 id="nesta-pagina">Nesta página</h2>
+  <ol>
+    <li><a href="#uso">Métricas de uso</a></li>
+    <li><a href="#pesquisa">Pesquisa de satisfação</a></li>
+    <li><a href="#baixar">Baixar os dados</a></li>
+  </ol>
+</nav>
+
+<section id="uso" aria-labelledby="t-uso">
+  <h2 id="t-uso">Métricas de uso</h2>
+  <ul>
+    <li>Visitas desde o início: <strong>{{ r.visitas_total }}</strong></li>
+    <li>Visitas nos últimos {{ r.dias }} dias: <strong>{{ r.visitas_periodo }}</strong></li>
+    {% for chave, rotulo in ACOES.items() %}
+    <li>{{ rotulo }}: <strong>{{ r.acoes.get(chave, 0) }}</strong></li>
+    {% endfor %}
+  </ul>
+  <p class="dica">Uma visita é uma sessão de navegador em um dia. Quem envia "Do Not Track" ou "Global Privacy Control" não é contado.</p>
+
+  <div class="tabela-rolavel" role="region" aria-labelledby="cap-dias" tabindex="0">
+    <table>
+      <caption id="cap-dias">Visitas por dia (últimos {{ r.dias }} dias)</caption>
+      <thead><tr><th scope="col">Dia</th><th scope="col">Visitas</th></tr></thead>
+      <tbody>
+        {% for dia, n in r.visitas_por_dia %}<tr><th scope="row">{{ dia }}</th><td class="num">{{ n }}</td></tr>
+        {% else %}<tr><td colspan="2">Nenhuma visita registrada.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tabela-rolavel" role="region" aria-labelledby="cap-paginas" tabindex="0">
+    <table>
+      <caption id="cap-paginas">Páginas vistas (desde o início)</caption>
+      <thead><tr><th scope="col">Página</th><th scope="col">Visualizações</th></tr></thead>
+      <tbody>
+        {% for pag, n in r.paginas %}<tr><th scope="row">{{ pag }}</th><td class="num">{{ n }}</td></tr>
+        {% else %}<tr><td colspan="2">Nenhuma página registrada.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tabela-rolavel" role="region" aria-labelledby="cap-idiomas" tabindex="0">
+    <table>
+      <caption id="cap-idiomas">Idioma na primeira página de cada visita</caption>
+      <thead><tr><th scope="col">Idioma</th><th scope="col">Visitas</th></tr></thead>
+      <tbody>
+        {% for cod, n in r.idiomas %}<tr><th scope="row">{{ cod }}</th><td class="num">{{ n }}</td></tr>
+        {% else %}<tr><td colspan="2">Nenhum registro.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="pesquisa" aria-labelledby="t-pesquisa">
+  <h2 id="t-pesquisa">Pesquisa de satisfação</h2>
+  <ul>
+    <li>Respostas: <strong>{{ r.n_respostas }}</strong></li>
+    <li>Satisfação geral média (1 a 5):
+      <strong>{% if r.satisfacao_media is not none %}{{ r.satisfacao_media|br(2) }} (n = {{ r.satisfacao_n }}){% else %}—{% endif %}</strong></li>
+    <li>Escore SUS médio (0 a 100):
+      <strong>{% if r.sus_medio is not none %}{{ r.sus_medio|br(1) }} — usabilidade {{ r.sus_classe }} (n = {{ r.sus_n }} com os 10 itens){% else %}—{% endif %}</strong></li>
+  </ul>
+  <p class="dica">Referência do SUS: 68 é a média de mercado; faixas de Bangor, Kortum e Miller (2009): ≥ 85 excelente, ≥ 72 boa, ≥ 52 razoável.</p>
+
+  <div class="tabela-rolavel" role="region" aria-labelledby="cap-satisf" tabindex="0">
+    <table>
+      <caption id="cap-satisf">Distribuição da satisfação geral</caption>
+      <thead><tr><th scope="col">Resposta</th><th scope="col">Respostas</th></tr></thead>
+      <tbody>{% for rotulo in ESCALA_SATISFACAO %}<tr><th scope="row">{{ loop.index }} — {{ rotulo }}</th><td class="num">{{ r.satisfacao_dist[loop.index0] }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+
+  <div class="tabela-rolavel" role="region" aria-labelledby="cap-perfis" tabindex="0">
+    <table>
+      <caption id="cap-perfis">Perfil de quem respondeu</caption>
+      <thead><tr><th scope="col">Perfil</th><th scope="col">Respostas</th></tr></thead>
+      <tbody>
+        {% for chave, n in r.perfis %}<tr><th scope="row">{{ PERFIS.get(chave, 'Não informado') }}</th><td class="num">{{ n }}</td></tr>
+        {% else %}<tr><td colspan="2">Nenhuma resposta.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tabela-rolavel" role="region" aria-labelledby="cap-itens" tabindex="0">
+    <table>
+      <caption id="cap-itens">Média de cada afirmação do SUS (1 = discordo totalmente, 5 = concordo totalmente)</caption>
+      <thead><tr><th scope="col">Afirmação</th><th scope="col">Média</th></tr></thead>
+      <tbody>{% for item in ITENS_SUS %}<tr><th scope="row">{{ loop.index }}. {{ item }}</th>
+        <td class="num">{% if r.itens_sus[loop.index0] is not none %}{{ r.itens_sus[loop.index0]|br(2) }}{% else %}—{% endif %}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+
+  <h3>Comentários</h3>
+  {% set comentarios = r.respostas|selectattr('comentario')|list %}
+  {% if comentarios %}
+  <ul>{% for c in comentarios %}<li><span class="dica">{{ c.dia }} · {{ c.idioma }}</span><br>{{ c.comentario }}</li>{% endfor %}</ul>
+  {% else %}<p>Nenhum comentário.</p>{% endif %}
+</section>
+
+<section id="baixar" aria-labelledby="t-baixar">
+  <h2 id="t-baixar">Baixar os dados</h2>
+  <p class="acoes">
+    <a class="botao" href="{{ url_for('painel_csv', nome='respostas') }}" download>Respostas da pesquisa (CSV)</a>
+    <a class="botao botao--secundario" href="{{ url_for('painel_csv', nome='uso') }}" download>Métricas de uso por dia (CSV)</a>
+  </p>
+  <form method="post" action="{{ url_for('painel_sair') }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit" class="botao botao--secundario">Sair do painel</button>
+  </form>
+</section>
+{% endblock %}

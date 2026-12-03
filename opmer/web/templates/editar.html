@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_formulario.html" import formulario with context %}
+{% block titulo %}{% if erros %}{{ _('Erro ao corrigir') }} — {% endif %}{{ _('Corrigir {id}', id=paciente.id) }}{% endblock %}
+{% block conteudo %}
+<h1>{{ _('Corrigir sinais vitais de {id}', id=paciente.id) }}</h1>
+<p>{{ _('Registrado às {hora}. Altere os valores e salve.', hora=paciente.registrado_em.strftime('%H:%M')) }}</p>
+{% call formulario(url_for('editar', pid=paciente.id), _('Salvar correção'), valores, erros) %}
+  <a class="botao botao--secundario" href="{{ url_for('pacientes') }}#lista-pacientes">{{ _('Cancelar') }}</a>
+{% endcall %}
+{% endblock %}

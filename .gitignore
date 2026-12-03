@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ambientes virtuais e segredos
+.venv/
+venv/
+.env
+
+# Dados gerados em execução (métricas e respostas da pesquisa): nunca versionar
+instancia/
+*.sqlite3
+
+# Saídas do tutorial em vídeo (geradas pelo script)
+tutorial/saida/
+
+# Sistema e editores
+.DS_Store
+.idea/
+.vscode/

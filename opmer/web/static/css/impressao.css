@@ -1,0 +1,10 @@
+/* Impressão: só o conteúdo, em preto e branco, para anexar ao prontuário. */
+.pular, .menu, .prefs, .etapas, .acoes, .paginacao, .acoes-linha, form { display: none !important; }
+body { font-size: 11pt; color: #000; background: #fff; }
+.topo { background: #fff; color: #000; border-bottom: 2px solid #000; }
+.marca a { color: #000 !important; }
+a { color: #000; text-decoration: none; }
+details { display: block; }
+details > *:not(summary) { display: block; }
+.tabela-rolavel { overflow: visible; }
+tr { page-break-inside: avoid; }

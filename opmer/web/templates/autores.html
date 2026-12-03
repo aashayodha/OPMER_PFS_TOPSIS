@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block titulo %}{{ _('Autores') }}{% endblock %}
+{% block conteudo %}
+<h1>{{ _('Autores') }}</h1>
+
+{% set autores = [
+  {'foto': 'Antonio001.jpg', 'nome': 'Antonio Sergio da Silva', 'titulo': _('Mestre, doutorando em Engenharia de Produção (UFF)'),
+   'bio': _('<span lang="en">Head of Lean Healthcare Analytics &amp; Cultural Transformation</span> na Prevent Senior, São Paulo (SP). Doutorando em Engenharia de Produção com ênfase em Pesquisa Operacional e Tomada de Decisão (UFF). Mestre em Gestão Estratégica, especialista em Terapia Intensiva Pediátrica e bacharel em Estatística, com MBAs em Qualidade e Produtividade, Ciência de Dados e Pesquisa Operacional. Aplica estatística e métodos multicritério (MCDA) ao apoio à decisão clínica e à eficiência dos serviços de saúde.'),
+   'links': [(_('Currículo Lattes'), 'http://lattes.cnpq.br/3064397397616051'), ('LinkedIn', 'https://www.linkedin.com/in/ansesi/')]},
+  {'foto': 'Marcos001.jpg', 'nome': 'Marcos dos Santos', 'titulo': _('Doutor em Engenharia de Produção'),
+   'bio': _('Dois pós-doutorados, um deles em Ciências e Tecnologias Espaciais (ITA). Mestre (UFRJ) e doutor (UFF) em Pesquisa Operacional e Tomada de Decisão. Professor de Pesquisa Operacional no Instituto Militar de Engenharia (IME). Mais de 900 trabalhos apresentados ou publicados em mais de 20 países e mais de 50 sistemas de apoio à decisão registrados no INPI. Listado pela Universidade de Stanford entre os 2% de cientistas mais influentes do mundo em Modelagem Matemática (2023 e 2024).'),
+   'links': [(_('Currículo Lattes'), 'http://lattes.cnpq.br/5534398558592175'), ('LinkedIn', 'https://www.linkedin.com/in/profmarcosdossantos/')]},
+  {'foto': 'Simoes001.jpg', 'nome': 'Carlos Francisco Simões Gomes', 'titulo': _('Doutor, professor associado da UFF'),
+   'bio': _('Foi vice-diretor do Centro de Análises de Sistemas Navais (CASNAV) da Marinha do Brasil e, por seis anos, vice-presidente da Sociedade Brasileira de Pesquisa Operacional. Capitão de Mar e Guerra (reformado). Autor de diversos livros e artigos científicos. Integrou a delegação brasileira na Organização Marítima Internacional nas negociações sobre água de lastro e casco duplo.'),
+   'links': [(_('Currículo Lattes'), 'http://lattes.cnpq.br/7509084995553647'), ('LinkedIn', 'https://www.linkedin.com/in/carlos-francisco-sim%C3%B5es-gomes-7284a3b/')]},
+] %}
+
+<ul class="autores">
+  {% for a in autores %}
+  <li class="autor">
+    <img src="{{ url_for('static', filename='img/' ~ a.foto) }}" alt="{{ _('Foto de {nome}', nome=a.nome) }}" width="140" height="180">
+    <div>
+      <h2>{{ a.nome }}</h2>
+      <p class="subtitulo">{{ a.titulo }}</p>
+      <p>{{ a.bio }}</p>
+      <ul class="links">
+        {% for rotulo, url in a.links %}
+        <li><a href="{{ url }}" rel="noopener">{{ _('{rotulo} de {nome}', rotulo=rotulo, nome=a.nome.split(' ')[0]) }}<span class="sr"> {{ _('(site externo)') }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+
+<section id="trabalhos" aria-labelledby="t-trabalhos">
+  <h2 id="t-trabalhos">{{ _('Trabalhos apresentados com este modelo') }}</h2>
+  <p>{{ _('O modelo PFS-TOPSIS desta ferramenta já foi apresentado em um congresso internacional e em um simpósio nacional. As referências seguem as normas da ABNT, com os títulos no idioma original.') }}</p>
+
+  <h3>{{ _('Congresso internacional') }}</h3>
+  <ul class="referencias">
+    <li><span lang="pt-BR">SILVA, A. S. da; SANTOS, M. dos; GOMES, C. F. S. <cite lang="en">A multi-criteria approach for patient stability assessment in emergency care: integrating PFS and TOPSIS</cite>. In: EUROPEAN CONFERENCE ON OPERATIONAL RESEARCH, 34. (EURO 2025), 2025, Leeds, Reino Unido. Stream <span lang="en">OR in Healthcare (ORAHS)</span>, sessão <span lang="en">Emergency care and services</span> (TC-11). Leeds: EURO, 2025. Apresentação oral.</span><br>
+      <a href="https://euro2025leeds.uk/" rel="noopener">{{ _('Página do evento') }}: EURO 2025 Leeds<span class="sr"> {{ _('(site externo)') }}</span></a></li>
+  </ul>
+
+  <h3>{{ _('Simpósios nacionais') }}</h3>
+  <ul class="referencias">
+    <li><span lang="pt-BR">SILVA, A. S. da; SANTOS, M.; GOMES, C. F. S. Estratificação de risco em pronto atendimento: modelo híbrido PFS-TOPSIS. In: SIMPÓSIO BRASILEIRO DE PESQUISA OPERACIONAL, 57. (SBPO 2025), 2025, Gramado. <cite lang="en">Proceedings of the LVII Brazilian Symposium on Operations Research</cite>. Campinas: Galoá, 2025. ISSN 2965-1476. DOI: 10.59254/sbpo-2025-212614.</span><br>
+      <a href="https://proceedings.science/sbpo-2025" rel="noopener">{{ _('Página do evento') }}: SBPO 2025<span class="sr"> {{ _('(site externo)') }}</span></a> ·
+      <a href="https://doi.org/10.59254/sbpo-2025-212614" rel="noopener">{{ _('Trabalho nos anais') }}<span class="sr"> {{ _('(site externo)') }}</span></a></li>
+    <li><span lang="pt-BR">SILVA, A. S. da; BARRELLA NETO, M.; LUCAS, S. M. F.; GOMES, C. F. S.; SANTOS, M. dos; FERNANDES, H. W. Escala AVPU-H: fundamentação matemática via teoria de conjuntos parcialmente ordenados, teoria dos conjuntos aproximativos e implementação computacional com modelo de Rasch politômico para triagem em serviços de emergência. In: SIMPÓSIO DE ENGENHARIA DE PRODUÇÃO, 14. (SIMEP 2026), 2026, João Pessoa. <cite>Anais [...]</cite>. Even3, 2026. ISSN 2318-9258. DOI: 10.29327/23189258.1442572.</span><br>
+      {{ _('Trabalho relacionado: trata da escala de neuroatividade (HAVPU) usada no formulário.') }}<br>
+      <a href="https://www.even3.com.br/anais/14simep-638125" rel="noopener">{{ _('Página do evento') }}: SIMEP 2026<span class="sr"> {{ _('(site externo)') }}</span></a> ·
+      <a href="https://doi.org/10.29327/23189258.1442572" rel="noopener">{{ _('Trabalho nos anais') }}<span class="sr"> {{ _('(site externo)') }}</span></a></li>
+  </ul>
+</section>
+
+<section id="etica" aria-labelledby="t-etica">
+  <h2 id="t-etica">{{ _('Aprovação ética e apoio') }}</h2>
+  <p>{{ _('O teste da ferramenta faz parte de um projeto de pesquisa aprovado pelo Comitê de Ética em Pesquisa (CEP) da Prevent Senior:') }}</p>
+  <dl class="ficha">
+    <dt>{{ _('Projeto') }}</dt>
+    <dd lang="pt-BR"><cite>Comparação prospectiva entre a estratificação de risco convencional e um modelo matemático híbrido baseado em Picture Fuzzy Set e métodos MPSI-MARA e TOPSIS no pronto atendimento</cite></dd>
+    <dt>{{ _('Pesquisador responsável') }}</dt>
+    <dd>Antonio Sergio da Silva</dd>
+    <dt>CAAE</dt>
+    <dd>85840625.2.0000.8114</dd>
+    <dt>{{ _('Número do parecer') }}</dt>
+    <dd>7.344.868</dd>
+    <dt>{{ _('Data da aprovação') }}</dt>
+    <dd>{{ _('24 de janeiro de 2025') }}</dd>
+    <dt>{{ _('Comitê que aprovou') }}</dt>
+    <dd>{{ _('Comitê de Ética em Pesquisa da Prevent Senior (CEP 8114), São Paulo (SP)') }}</dd>
+  </dl>
+  <p>{{ _('O comitê dispensou o Termo de Consentimento Livre e Esclarecido (TCLE), e o projeto não precisou de apreciação da CONEP.') }}</p>
+  <p>{{ _('O presente trabalho foi realizado com apoio da Coordenação de Aperfeiçoamento de Pessoal de Nível Superior – Brasil (CAPES) – Código de Financiamento 001.') }}</p>
+</section>
+
+<address class="instituicao" lang="pt-BR">
+  Universidade Federal Fluminense — Programa de Pós-Graduação em Engenharia de Produção<br>
+  Linha de pesquisa: Modelagem no Apoio à Decisão<br>
+  Rua Passos da Pátria, 156, Campus Praia Vermelha, Bloco D — São Domingos, Niterói (RJ), CEP 24210-240
+</address>
+{% endblock %}

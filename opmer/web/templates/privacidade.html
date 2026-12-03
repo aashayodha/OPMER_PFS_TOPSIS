@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}{{ _('Privacidade') }}{% endblock %}
+{% block conteudo %}
+<h1>{{ _('Privacidade') }}</h1>
+<p class="lead">{{ _('Esta ferramenta foi feita para não coletar dados pessoais. Esta página explica o que é guardado e o que não é.') }}</p>
+
+<h2>{{ _('Sinais vitais digitados') }}</h2>
+<p>{{ _('Os pacientes que você registra ficam só na memória do servidor, ligados à sua sessão: deixam de ser acessíveis quando você fecha o navegador e são apagados após 12 horas sem uso ou quando o servidor reinicia. Eles não são gravados em disco nem entram nas métricas. <strong>Não digite nomes nem dados que identifiquem pacientes.</strong>') }}</p>
+
+<h2>{{ _('Métricas de uso') }}</h2>
+<p>{{ _('Para saber se a ferramenta está sendo usada, contamos, por dia: o número de visitas, as páginas abertas, o idioma escolhido e algumas ações (pacientes registrados, exemplos carregados, filas baixadas e pesquisas respondidas). São apenas totais.') }}</p>
+<p>{{ _('<strong>Não guardamos</strong> endereço IP, navegador, sistema, localização, horário exato nem nenhum identificador seu. Não usamos cookies de rastreamento nem serviços de terceiros (como Google Analytics). Se o seu navegador enviar o sinal "Do Not Track" ou "Global Privacy Control", nada é contado.') }}</p>
+
+<h2>{{ _('Cookie de sessão') }}</h2>
+<p>{{ _('A ferramenta usa um único cookie, necessário para funcionar: ele liga o navegador aos pacientes registrados, ao idioma escolhido e à proteção dos formulários. Ele não é usado para rastrear você e expira ao fechar o navegador.') }}</p>
+
+<h2>{{ _('Pesquisa de satisfação') }}</h2>
+<p>{{ _('A <a href="{url}">pesquisa de satisfação</a> é anônima e voluntária. Gravamos só as respostas marcadas, o idioma da página e a data, sem horário. O comentário é opcional; pedimos que não contenha nomes, contatos ou dados de pacientes.', url=url_for('avaliar')) }}</p>
+
+<h2>{{ _('Quem tem acesso') }}</h2>
+<p>{{ _('Só os autores da ferramenta, por um painel protegido por senha. Os resultados são analisados e divulgados apenas de forma agregada. Esta coleta segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018): como nada identifica a pessoa, os dados são anônimos.') }}</p>
+{% endblock %}

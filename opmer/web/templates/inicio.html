@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block titulo %}{{ _('Início') }}{% endblock %}
+{% block conteudo %}
+<h1>{{ _('Triagem no pronto-atendimento por sinais vitais e nível de consciência') }}</h1>
+
+<p class="lead">{{ _('Software como dispositivo médico (SaMD) didático que ordena os pacientes do pronto-atendimento do mais grave ao menos grave, a partir dos sinais vitais e do nível de consciência. O cálculo é objetivo e o mesmo para todos os pacientes.') }}</p>
+
+<section aria-labelledby="como-usar">
+  <h2 id="como-usar">{{ _('Como usar, em 3 passos') }}</h2>
+  <ol class="passos">
+    <li>
+      <h3>{{ _('Registre os sinais vitais e o nível de consciência') }}</h3>
+      <p>{{ _('Para cada paciente: neuroatividade, frequência respiratória, saturação de
+      oxigênio, frequência cardíaca, pressão arterial e temperatura.') }}</p>
+      <p><a class="botao botao--principal" href="{{ url_for('pacientes') }}">{{ _('Registrar pacientes') }}</a></p>
+    </li>
+    <li>
+      <h3>{{ _('Veja a fila de prioridade') }}</h3>
+      <p>{{ _('Os pacientes aparecem em ordem: o primeiro da lista deve ser atendido primeiro.
+      A fila se atualiza sozinha a cada novo registro ou correção.') }}</p>
+    </li>
+    <li>
+      <h3>{{ _('Analise um paciente') }}</h3>
+      <p>{{ _('Cada paciente tem uma página com a explicação do resultado em linguagem simples.') }}</p>
+    </li>
+  </ol>
+</section>
+
+<section aria-labelledby="quer-testar">
+  <h2 id="quer-testar">{{ _('Quer só experimentar?') }}</h2>
+  <p>{{ _('Na página <a href="{url}">Pacientes</a>, use o botão
+  <strong>Carregar 10 pacientes de exemplo</strong>.', url=url_for('pacientes')) }}</p>
+  <p>{{ _('Para ver como fica a fila com muitos pacientes, veja o <a href="{url}">exemplo com 300 pacientes simulados</a> no mapa de dispersão.', url=url_for('mapa') ~ '#exemplo-simulado') }}</p>
+</section>
+
+<section aria-labelledby="importante">
+  <h2 id="importante">{{ _('Importante') }}</h2>
+  <ul>
+    <li>{{ _('Esta é uma <strong>ferramenta de apoio à decisão</strong>. Ela não substitui o
+      julgamento clínico.') }}</li>
+    <li>{{ _('É uma ferramenta <strong>didática</strong>, um SaMD (software como dispositivo médico) para ensino e pesquisa, sem registro na Anvisa. Veja a <a href="{url}">classificação regulatória</a>.', url=url_for('metodo') ~ '#samd') }}</li>
+    <li>{{ _('Os dados ficam só na memória do servidor, ligados a esta janela do navegador.
+      Não registre nomes ou documentos: cada paciente recebe um código (P1, P2…).') }}</li>
+    <li>{{ _('Para entender o cálculo, veja <a href="{url}">Como funciona</a>.', url=url_for('metodo')) }}</li>
+  </ul>
+</section>
+{% endblock %}

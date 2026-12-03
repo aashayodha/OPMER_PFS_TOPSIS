@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Se usar este software, cite-o como abaixo."
+title: "OPMER PFS-TOPSIS: triagem no pronto-atendimento por sinais vitais e nível de consciência"
+type: software
+version: 2.1.0
+date-released: 2026-12-03
+license: MIT
+authors:
+  - family-names: Silva
+    given-names: Antonio Sergio da
+    affiliation: "Universidade Federal Fluminense (UFF); Prevent Senior"
+  - family-names: Santos
+    given-names: Marcos dos
+  - family-names: Gomes
+    given-names: Carlos Francisco Simões
+    affiliation: "Universidade Federal Fluminense (UFF)"
+keywords:
+  - triagem
+  - pronto-atendimento
+  - PFS-TOPSIS
+  - números fuzzy de imagem
+  - apoio à decisão multicritério
+  - SaMD
+  - acessibilidade
+abstract: >-
+  Software como dispositivo médico (SaMD) didático que ordena os pacientes do
+  pronto-atendimento do mais grave ao menos grave, a partir dos sinais vitais e
+  do nível de consciência, pelo método híbrido PFS-TOPSIS, com sinais de alarme
+  baseados no NEWS2. Interface web acessível (WCAG 2.2 AA) em oito idiomas.
+repository-code: "https://github.com/aashayodha/OPMER_PFS_TOPSIS"

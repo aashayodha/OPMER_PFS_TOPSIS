@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block titulo %}{{ _('Mapa de dispersão') }}{% endblock %}
+{% block conteudo %}
+{% macro textos_mapa() -%}
+data-mapa data-t-paciente="{{ _('Paciente').unescape() }}" data-t-posicao="{{ _('Posição na fila').unescape() }}"
+    data-t-de="{{ _('{pos}º de {total}').unescape() }}" data-t-pfn="{{ _('Número fuzzy (μ, ν, η)').unescape() }}"
+    data-t-detalhes="{{ _('Ver análise completa').unescape() }}" data-t-alarme="{{ _('Sinal de alarme:').unescape() }}" data-t-fechar="{{ _('Fechar resumo').unescape() }}"
+    data-t-dica="{{ _('Clique em um ponto para ver o resumo do paciente. Pelo teclado: chegue ao mapa com Tab e use as setas para passar de um paciente a outro, na ordem da fila; Esc fecha o resumo.').unescape() }}"
+{%- endmacro %}
+{% macro tabela_completa(av_t, cap) -%}
+  <details class="saiba-mais">
+    <summary>{{ _('Ver os {n} pacientes do exemplo em tabela', n=av_t.resultados|length) }}</summary>
+    <div class="tabela-rolavel" role="region" aria-labelledby="{{ cap }}" tabindex="0">
+      <table>
+        <caption id="{{ cap }}">{{ _('Amostra de {n} pacientes, na ordem da fila', n=av_t.resultados|length) }}</caption>
+        <thead><tr>
+          <th scope="col">{{ _('Posição') }}</th><th scope="col">{{ _('Paciente') }}</th>
+          {% for s in SINAIS %}<th scope="col"><abbr title="{{ _(s.nome) }}">{{ _(s.sigla) }}</abbr></th>{% endfor %}
+          <th scope="col">D+</th><th scope="col">D−</th><th scope="col">Csi (ξ)</th><th scope="col">{{ _('Sinal de alarme') }}</th>
+        </tr></thead>
+        <tbody>
+          {% for r in av_t.resultados %}
+          <tr>
+            <td class="posicao">{{ _('{n}º', n=r.posicao) }}</td>
+            <th scope="row">{{ r.paciente.id }}</th>
+            {% for s in SINAIS %}<td class="num">{{ valor_sinal(s.chave, r.paciente|attr(s.chave)) }}</td>{% endfor %}
+            <td class="num">{{ r.d_mais|br(3) }}</td><td class="num">{{ r.d_menos|br(3) }}</td><td class="num">{{ r.csi|br }}</td>
+            <td>{% if r.alertas %}<span class="alarme"><span aria-hidden="true">◆ </span>{{ textos_alarme(r)|join('; ') }}</span>{% else %}<span aria-hidden="true">—</span><span class="sr">{{ _('nenhum') }}</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+{%- endmacro %}
+<h1>{{ _('Mapa de dispersão dos pacientes') }}</h1>
+
+<nav class="sumario" aria-labelledby="nesta-pagina">
+  <h2 id="nesta-pagina">{{ _('Nesta página') }}</h2>
+  <ol>
+    <li><a href="#seus-pacientes">{{ _('Pacientes registrados nesta sessão') }}</a></li>
+    <li><a href="#exemplo-simulado">{{ _('Exemplo: 300 pacientes com dados clínicos simulados meramente ilustrativos') }}</a></li>
+  </ol>
+</nav>
+
+<section id="seus-pacientes" aria-labelledby="t-seus">
+<h2 id="t-seus">{{ _('Pacientes registrados nesta sessão') }}</h2>
+{% if not av.comparavel %}
+  <p>{{ _('O mapa precisa de pelo menos dois pacientes com sinais diferentes.') }}
+  <a href="{{ url_for('pacientes') }}">{{ _('Registrar pacientes') }}</a>.</p>
+{% else %}
+  <p>{{ _('Cada ponto é um paciente. <strong>Quanto mais à direita e mais para baixo, mais perto da pior situação</strong> do grupo. A cor segue o Csi: vermelho para os mais graves, passando por laranja, amarelo e azul-claro, até azul para os menos graves; as cores continuam distinguíveis para pessoas com daltonismo. As linhas tracejadas dividem o gráfico em quatro quadrantes, a partir do meio dos valores.') }}</p>
+
+  <figure class="figura" id="figura-sessao" {{ textos_mapa() }}>
+    {{ grafico }}
+    <figcaption>{{ _('Distância de cada paciente até a melhor situação (D+, eixo horizontal)
+    e até a pior situação (D−, eixo vertical). Os mesmos valores estão na tabela abaixo.') }}</figcaption>
+  </figure>
+
+  <div class="tabela-rolavel" role="region" aria-labelledby="cap-mapa" tabindex="0">
+    <table>
+      <caption id="cap-mapa">{{ _('Dados do mapa, na ordem da fila') }}</caption>
+      <thead><tr>
+        <th scope="col">{{ _('Posição') }}</th><th scope="col">{{ _('Paciente') }}</th>
+        <th scope="col">{{ _('D+ (até a melhor)') }}</th><th scope="col">{{ _('D− (até a pior)') }}</th><th scope="col">Csi (ξ)</th>
+      </tr></thead>
+      <tbody>
+        {% for r in av.resultados %}
+        <tr>
+          <td class="posicao">{% if r.posicao %}{{ _('{n}º', n=r.posicao) }}{% else %}—{% endif %}</td>
+          <th scope="row"><a href="{{ url_for('detalhe', pid=r.paciente.id) }}">{{ r.paciente.id }}</a></th>
+          <td class="num">{{ r.d_mais|br }}</td><td class="num">{{ r.d_menos|br }}</td><td class="num">{{ r.csi|br }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+</section>
+
+{# ------------------------------------------------- exemplo simulado #}
+<section id="exemplo-simulado" aria-labelledby="t-simulado">
+  <h2 id="t-simulado">{{ _('Exemplo: 300 pacientes com dados clínicos simulados meramente ilustrativos') }}</h2>
+
+  <p>{{ _('Para mostrar como o mapa se comporta com muitos pacientes e como o método trata cada nível de consciência, criamos <strong>{n} pacientes fictícios</strong>: {por} em cada um dos cinco níveis da escala HAVPU. Os sinais vitais foram sorteados dentro de faixas compatíveis com cada nível; por exemplo, o paciente inconsciente pode estar em choque ou em crise hipertensiva, e o agitado tende a ter frequência cardíaca e pressão altas. Os pacientes recebem os códigos S1 a S{n}.', n=simulada.resultados|length, por=niveis[0].total) }}</p>
+  <p class="aviso aviso--info">{{ _('<strong>Dados clínicos simulados, meramente ilustrativos: nenhum destes pacientes é real.</strong> As faixas usadas no sorteio estão em <code>opmer/dados/gerar_simulada.py</code> e podem ser ajustadas.') }}</p>
+
+  <figure class="figura" id="figura-simulada" {{ textos_mapa() }}>
+    {{ grafico_simulada }}
+    <figcaption>{{ _('Mapa dos {n} pacientes simulados, com a cor de cada ponto pelo Csi. A tabela abaixo resume onde fica cada nível de consciência.', n=simulada.resultados|length) }}</figcaption>
+  </figure>
+
+  <h3>{{ _('Como ler este mapa') }}</h3>
+  <ul>
+    <li>{{ _('<strong>Cada ponto é um paciente.</strong> O eixo horizontal (D+) mostra a
+      distância até a melhor situação do grupo; o eixo vertical (D−), a distância até a pior.') }}</li>
+    <li>{{ _('<strong>Canto de cima, à esquerda:</strong> perto da melhor situação e longe da
+      pior. São os pacientes que podem aguardar, com reavaliação. Neste exemplo:
+      <strong>{n} de {total}</strong>.', n=quad.estavel, total=quad.total) }}</li>
+    <li>{{ _('<strong>Canto de baixo, à direita:</strong> longe da melhor situação e perto da
+      pior. É onde ficam os primeiros da fila. Neste exemplo: <strong>{n} de {total}</strong>.',
+      n=quad.urgente, total=quad.total) }}</li>
+    <li>{{ _('<strong>Os outros dois quadrantes</strong> são situações intermediárias. Neste
+      exemplo: <strong>{n}</strong>.', n=quad.intermediario) }}</li>
+    <li>{{ _('As linhas tracejadas passam pelo meio dos valores; elas ajudam a ver os grupos,
+      mas a ordem da fila vem do Csi de cada paciente.') }}</li>
+  </ul>
+
+
+  <h3>{{ _('Onde fica cada nível de consciência') }}</h3>
+  <div class="tabela-rolavel" role="region" aria-labelledby="cap-niveis" tabindex="0">
+    <table>
+      <caption id="cap-niveis">{{ _('Onde cada nível de consciência fica na fila (posição 1 é a mais urgente)') }}</caption>
+      <thead><tr>
+        <th scope="col">{{ _('Nível de consciência') }}</th>
+        <th scope="col">{{ _('Pacientes') }}</th>
+        <th scope="col">{{ _('Com sinal de alarme') }}</th>
+        <th scope="col">{{ _('Csi mediano') }}</th>
+        <th scope="col">{{ _('Posição mediana só pelo Csi') }}</th>
+        <th scope="col">{{ _('Posição mediana na fila') }}</th>
+        <th scope="col">{{ _('Faixa de posições na fila') }}</th>
+      </tr></thead>
+      <tbody>
+        {% for n in niveis %}
+        <tr>
+          <th scope="row">{{ n.nivel }} · {{ _(NIVEIS_SNC[n.nivel]) }}</th>
+          <td class="num">{{ n.total }}</td>
+          <td class="num">{{ n.com_alarme }}</td>
+          <td class="num">{{ n.csi_mediano|br(3) }}</td>
+          <td class="num">{{ _('{n}º', n=n.posicao_csi_mediana|round|int) }}</td>
+          <td class="num">{{ _('{n}º', n=n.posicao_mediana|round|int) }}</td>
+          <td class="num">{{ _('{a}º a {b}º', a=n.melhor, b=n.pior) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h3>{{ _('O que este exemplo mostra') }}</h3>
+  <ul>
+    <li>{{ _('<strong>Só pelo Csi, os agitados (nível 5) ficariam à frente dos inconscientes (nível 1):</strong> posição mediana {p5} contra {p1}. O agitado costuma ter vários sinais alterados ao mesmo tempo (frequência cardíaca, pressão, respiração), e o Csi soma essas alterações; o inconsciente pode ter os outros sinais perto do normal.', p5=por_nivel[5].posicao_csi_mediana|round|int, p1=por_nivel[1].posicao_csi_mediana|round|int) }}</li>
+    <li>{{ _('<strong>Com os sinais de alarme, a ordem fica mais segura:</strong> todos os pacientes dos níveis 1, 2 e 3 têm alarme e vão para a frente. A posição mediana do nível 1 passa para {p1}, e a do nível 5 para {p5}; só os agitados que também têm um sinal vital no limite de alarme ({a5} de {t5}) continuam no grupo da frente.', p1=por_nivel[1].posicao_mediana|round|int, p5=por_nivel[5].posicao_mediana|round|int, a5=por_nivel[5].com_alarme, t5=por_nivel[5].total) }}</li>
+    <li>{{ _('<strong>Os pacientes alertas (nível 4)</strong> ficam no fim da fila, com o maior Csi mediano ({csi}). É o esperado: neste exemplo, seus sinais vitais estão perto do normal.', csi=por_nivel[4].csi_mediano|br(3)) }}</li>
+    <li>{{ _('Dentro do grupo com alarme, a ordem ainda vem do Csi. Por isso um paciente que responde à voz (nível 3), mas com outros sinais muito alterados, pode ficar à frente de um inconsciente com os outros sinais normais. Mais uma vez: a fila é um apoio, e o julgamento clínico continua indispensável.') }}</li>
+  </ul>
+
+  <div class="tabela-rolavel" role="region" aria-labelledby="cap-primeiros" tabindex="0">
+    <table>
+      <caption id="cap-primeiros">{{ _('Os 5 primeiros da fila no exemplo') }}</caption>
+      <thead><tr>
+        <th scope="col">{{ _('Posição') }}</th><th scope="col">{{ _('Paciente') }}</th>
+        {% for s in SINAIS %}<th scope="col"><abbr title="{{ _(s.nome) }}">{{ _(s.sigla) }}</abbr><span class="th-unidade">{{ _(s.unidade_curta) }}</span></th>{% endfor %}
+        <th scope="col">Csi (ξ)</th><th scope="col">{{ _('Sinal de alarme') }}</th>
+      </tr></thead>
+      <tbody>
+        {% for r in quad.primeiros %}
+        <tr>
+          <td class="posicao">{{ _('{n}º', n=r.posicao) }}</td>
+          <th scope="row">{{ r.paciente.id }}</th>
+          {% for s in SINAIS %}<td class="num">{{ valor_sinal(s.chave, r.paciente|attr(s.chave)) }}</td>{% endfor %}
+          <td class="num">{{ r.csi|br }}</td>
+          <td>{% if r.alertas %}<span class="alarme"><span aria-hidden="true">◆ </span>{{ textos_alarme(r)|join('; ') }}</span>{% else %}<span aria-hidden="true">—</span><span class="sr">{{ _('nenhum') }}</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+
+  {{ tabela_completa(simulada, 'cap-simulada') }}
+</section>
+{% endblock %}

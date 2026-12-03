@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block titulo %}{{ _('Avaliar a ferramenta') }}{% endblock %}
+{% block conteudo %}
+<h1>{{ _('Avaliar a ferramenta') }}</h1>
+
+<p class="lead">{{ _('Pesquisa de satisfação <strong>anônima e voluntária</strong>. Leva cerca de 2 minutos.') }}</p>
+<ul>
+  <li>{{ _('<strong>Não pedimos nome, e-mail nem qualquer dado que identifique você.</strong> Também não guardamos o endereço IP, o navegador nem o horário: só a data da resposta.') }}</li>
+  <li>{{ _('Todas as perguntas são opcionais. Você pode pular qualquer uma ou sair desta página a qualquer momento, sem enviar nada.') }}</li>
+  <li>{{ _('As respostas são analisadas em conjunto, para melhorar a ferramenta e em pesquisa acadêmica. <a href="{url}">Saiba como tratamos os dados</a>.', url=url_for('privacidade')) }}</li>
+</ul>
+
+{% if ja_respondeu %}
+<p class="aviso aviso--sucesso">{{ _('Você já respondeu à pesquisa nesta sessão. Obrigado!') }}</p>
+{% else %}
+<form method="post" action="{{ url_for('avaliar') }}" class="form-pesquisa">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+
+  <fieldset class="grupo">
+    <legend>{{ _('Sobre você') }}</legend>
+    <fieldset class="campo campo--opcoes">
+      <legend>{{ _('Qual opção descreve melhor você?') }}</legend>
+      <div class="opcoes">
+        {% for chave, rotulo in perfis.items() %}
+        <label class="opcao"><input type="radio" name="perfil" value="{{ chave }}"> <span>{{ _(rotulo) }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+  </fieldset>
+
+  <fieldset class="grupo">
+    <legend>{{ _('Satisfação geral') }}</legend>
+    <fieldset class="campo campo--opcoes">
+      <legend>{{ _('De modo geral, qual é a sua satisfação com a ferramenta?') }}</legend>
+      <div class="opcoes">
+        {% for rotulo in escala_satisfacao %}
+        <label class="opcao"><input type="radio" name="satisfacao" value="{{ loop.index }}"> <span><strong>{{ loop.index }}</strong> — {{ _(rotulo) }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+  </fieldset>
+
+  <fieldset class="grupo">
+    <legend>{{ _('Facilidade de uso') }}</legend>
+    <p class="dica">{{ _('Dez afirmações da Escala de Usabilidade do Sistema (SUS). Para cada uma, marque o quanto você concorda.') }}</p>
+    {% for item in itens %}
+    <fieldset class="campo campo--opcoes">
+      <legend>{{ loop.index }}. {{ _(item) }}</legend>
+      <div class="opcoes opcoes--escala">
+        {% set n = loop.index %}
+        {% for rotulo in escala %}
+        <label class="opcao"><input type="radio" name="sus{{ n }}" value="{{ loop.index }}"> <span>{{ _(rotulo) }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+  </fieldset>
+
+  <fieldset class="grupo">
+    <legend>{{ _('Comentários') }}</legend>
+    <div class="campo">
+      <label for="comentario">{{ _('Quer deixar um comentário ou sugestão? (opcional)') }}</label>
+      <p class="dica" id="ajuda-comentario">{{ _('Não escreva nomes, contatos nem dados de pacientes. Até {n} caracteres.', n=limite) }}</p>
+      <textarea id="comentario" name="comentario" rows="5" maxlength="{{ limite }}" aria-describedby="ajuda-comentario"></textarea>
+    </div>
+  </fieldset>
+
+  <p class="acoes">
+    <button type="submit" class="botao botao--principal">{{ _('Enviar respostas') }}</button>
+    <a class="botao botao--secundario" href="{{ url_for('inicio') }}">{{ _('Sair sem responder') }}</a>
+  </p>
+</form>
+{% endif %}
+
+<details class="saiba-mais">
+  <summary>{{ _('Sobre a escala SUS') }}</summary>
+  <p>{{ _('A Escala de Usabilidade do Sistema (SUS) é um questionário padronizado de 10 afirmações, usado no mundo todo para medir a facilidade de uso de sistemas. O resultado vai de 0 a 100.') }}</p>
+  <p lang="en">{{ referencia_sus }}</p>
+</details>
+{% endblock %}

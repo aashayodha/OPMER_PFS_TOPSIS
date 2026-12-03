@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_formulario.html" import formulario with context %}
+{% block titulo %}{% if erros %}{{ _('Erro ao registrar') }} — {% endif %}{{ _('Pacientes') }}{% endblock %}
+{% block conteudo %}
+<h1>{{ _('Pacientes') }}</h1>
+
+<section aria-labelledby="novo">
+  <h2 id="novo">{{ _('Registrar novo paciente') }}</h2>
+  <p>{{ _('O paciente recebe um código automático (P1, P2…). Não use nomes.') }}</p>
+  {{ formulario(url_for('registrar'), _('Salvar paciente'), valores, erros, rascunho='novo-paciente') }}
+</section>
+
+<section aria-labelledby="lista-titulo" id="lista-pacientes" tabindex="-1">
+  <h2 id="lista-titulo">{{ _('Pacientes registrados') }}</h2>
+
+  {% set lista = g.dados.pacientes %}
+  {% if not lista %}
+    <p>{{ _('Nenhum paciente registrado ainda.') }}</p>
+    <form method="post" action="{{ url_for('carregar_exemplo') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button type="submit" class="botao">{{ _('Carregar 10 pacientes de exemplo') }}</button>
+    </form>
+  {% else %}
+    <p><a class="botao botao--principal" href="{{ url_for('fila') }}">{{ _('Ver fila de prioridade') }}</a></p>
+    <div class="tabela-rolavel" role="region" aria-labelledby="cap-pacientes" tabindex="0">
+      <table>
+        <caption id="cap-pacientes">{% if lista|length == 1 %}{{ _('1 paciente, em ordem de registro') }}{% else %}{{ _('{n} pacientes, em ordem de registro', n=lista|length) }}{% endif %}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ _('Paciente') }}</th>
+            <th scope="col">{{ _('Registro') }}</th>
+            {% for s in SINAIS %}<th scope="col"><abbr title="{{ _(s.nome) }}">{{ _(s.sigla) }}</abbr><span class="th-unidade">{{ _(s.unidade_curta) }}</span></th>{% endfor %}
+            <th scope="col">{{ _('Ações') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in lista %}
+          <tr>
+            <th scope="row">{{ p.id }}</th>
+            <td>{{ p.registrado_em.strftime('%H:%M') }}</td>
+            {% for s in SINAIS %}<td class="num">{{ valor_sinal(s.chave, p|attr(s.chave)) }}</td>{% endfor %}
+            <td class="acoes-linha">
+              <a href="{{ url_for('editar', pid=p.id) }}">{{ _('Corrigir') }}<span class="sr"> {{ p.id }}</span></a>
+              <a href="{{ url_for('excluir', pid=p.id) }}">{{ _('Excluir') }}<span class="sr"> {{ p.id }}</span></a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p><a href="{{ url_for('limpar') }}">{{ _('Apagar todos os pacientes') }}</a></p>
+  {% endif %}
+</section>
+{% endblock %}

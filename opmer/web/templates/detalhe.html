@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block titulo %}{{ _('Paciente {id}', id=r.paciente.id) }}{% endblock %}
+{% block conteudo %}
+<h1>{{ _('Paciente {id}', id=r.paciente.id) }}
+  {% if r.posicao and av.comparavel %}<span class="subtitulo">— {{ _('{pos}º na fila de {n}', pos=r.posicao, n=av.resultados|length) }}</span>{% endif %}
+</h1>
+<p>{{ _('Sinais registrados às {hora}.', hora=r.paciente.registrado_em.strftime('%H:%M')) }}
+  <a href="{{ url_for('editar', pid=r.paciente.id) }}">{{ _('Corrigir os sinais') }}<span class="sr"> {{ _('de {id}', id=r.paciente.id) }}</span></a></p>
+
+{% if r.alertas %}
+<div class="aviso aviso--alarme">
+  <h2>{{ _('Sinais de alarme') }}</h2>
+  <ul>{% for t in textos_alarme(r) %}<li>{{ t }}</li>{% endfor %}</ul>
+  {% if r.posicao_csi and r.posicao_csi != r.posicao %}
+  <p>{{ _('Por isso o paciente foi para o início da fila. Só pelo Csi, ficaria em {pos}º.', pos=r.posicao_csi) }}</p>
+  {% endif %}
+  <p><a href="{{ url_for('metodo') }}#alarmes">{{ _('Veja os critérios de alarme') }}</a></p>
+</div>
+{% endif %}
+
+{% if alertas %}
+<div class="aviso aviso--info">
+  <h2>{{ _('Valores além do limite do modelo') }}</h2>
+  <ul>{% for a in alertas %}<li>{{ a }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+<section aria-labelledby="resumo">
+  <h2 id="resumo">{{ _('Resumo') }}</h2>
+  <dl class="resumo">
+    <div>
+      <dt>{{ _('Estado geral') }} <span class="valor">(μ = {{ r.mu|br }})</span></dt>
+      <dd><strong>{{ _(r.estado_geral)|capitalize }}.</strong> {{ _('Mostra o quanto os sinais vitais estão dentro do normal.
+        Acima de {alto} é normal; abaixo de {baixo}, muito crítico.', alto=0.8|br(2), baixo=0.2|br(2)) }}</dd>
+    </div>
+    <div>
+      <dt>{{ _('Risco de piora') }} <span class="valor">(ν = {{ r.nu|br }})</span></dt>
+      <dd><strong>{{ _(r.risco)|capitalize }}.</strong> {{ _('Tendência de deterioração do quadro clínico.') }}</dd>
+    </div>
+    <div>
+      <dt>{{ _('Incerteza') }} <span class="valor">(η = {{ r.eta|br }})</span></dt>
+      <dd>{{ _('<strong>{categoria}</strong> sobre a evolução nas próximas horas ou dias.', categoria=_(r.incerteza)|capitalize) }}</dd>
+    </div>
+    {% if r.csi is not none %}
+    <div>
+      <dt>{{ _('Proximidade da melhor situação') }} <span class="valor">(Csi = {{ r.csi|br }})</span></dt>
+      <dd>{{ _('Entre 0 e 1. Quanto menor, mais urgente em relação aos outros pacientes.') }}</dd>
+    </div>
+    {% endif %}
+  </dl>
+</section>
+
+<section aria-labelledby="sinais">
+  <h2 id="sinais">{{ _('Sinais vitais e transformação fuzzy') }}</h2>
+  <div class="tabela-rolavel" role="region" aria-labelledby="cap-sinais" tabindex="0">
+    <table>
+      <caption id="cap-sinais">{{ _('Valor de cada sinal e seu número fuzzy (μ normal, ν crítico, η incerto)') }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ _('Sinal') }}</th><th scope="col">{{ _('Valor') }}</th><th scope="col">{{ _('Faixa normal') }}</th>
+          <th scope="col">μ</th><th scope="col">ν</th><th scope="col">η</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in SINAIS %}
+        {% set linha = r.matriz[loop.index0] %}
+        <tr>
+          <th scope="row">{{ _(s.nome) }} ({{ _(s.sigla) }})</th>
+          <td class="num">{% if s.chave == 'snc' %}{{ r.paciente.snc }} — {{ _(NIVEIS_SNC[r.paciente.snc]) }}{% else %}{{ valor_sinal(s.chave, r.paciente|attr(s.chave)) }} {{ _(s.unidade_curta) }}{% endif %}</td>
+          <td>{{ _(s.normal) }}</td>
+          <td class="num">{{ linha[0]|br }}</td><td class="num">{{ linha[1]|br }}</td><td class="num">{{ linha[2]|br }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<nav class="paginacao" aria-label="{{ _('Outros pacientes da fila') }}">
+  <ul>
+    {% if anterior %}<li><a href="{{ url_for('detalhe', pid=anterior.paciente.id) }}">{{ _('← Anterior na fila: {id}', id=anterior.paciente.id) }}</a></li>{% endif %}
+    <li><a href="{{ url_for('fila') }}">{{ _('Voltar à fila') }}</a></li>
+    {% if seguinte %}<li><a href="{{ url_for('detalhe', pid=seguinte.paciente.id) }}">{{ _('Próximo na fila: {id} →', id=seguinte.paciente.id) }}</a></li>{% endif %}
+  </ul>
+</nav>
+{% endblock %}

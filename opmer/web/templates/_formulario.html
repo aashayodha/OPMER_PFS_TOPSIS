@@ -1,0 +1,79 @@
+{#
+  Formulário de sinais vitais (usado no registro e na edição).
+  - Agrupado por sistema do corpo, para reduzir a carga de memória.
+  - Cada campo tem rótulo visível, unidade, faixa normal e faixa aceita.
+  - Erros: resumo no topo com links + mensagem junto do campo (WCAG 3.3.1/3.3.3).
+  - data-rascunho: o script guarda o que foi digitado nesta aba, para não
+    perder dados ao recarregar ou em caso de erro (WCAG 3.3.7).
+#}
+{% macro formulario(acao, botao, valores, erros, rascunho=none) %}
+{% if erros %}
+<div class="resumo-erros" role="alert" tabindex="-1" id="resumo-erros" aria-labelledby="resumo-erros-titulo">
+  <h2 id="resumo-erros-titulo">{% if erros|length == 1 %}{{ _('Corrija 1 campo para salvar') }}{% else %}{{ _('Corrija {n} campos para salvar', n=erros|length) }}{% endif %}</h2>
+  <ul>
+    {% for chave, msg in erros.items() %}
+    <li><a href="#campo-{{ chave }}">{{ msg }}</a></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<form method="post" action="{{ acao }}" novalidate class="form-sinais"{% if rascunho %} data-rascunho="{{ rascunho }}"{% endif %}>
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <p class="dica">{{ _('Todos os campos são obrigatórios. Use vírgula ou ponto para decimais.') }}</p>
+
+  {% set grupos = [
+      (_('Consciência'), ['snc']),
+      (_('Respiração'), ['fr', 'sato2']),
+      (_('Circulação'), ['fc', 'pas', 'pad']),
+      (_('Temperatura'), ['tc']),
+  ] %}
+  {% for titulo_grupo, chaves in grupos %}
+  <fieldset class="grupo">
+    <legend>{{ titulo_grupo }}</legend>
+    {% for s in SINAIS if s.chave in chaves %}
+      {% set erro = erros.get(s.chave) %}
+      {% if s.chave == 'snc' %}
+      <fieldset class="campo campo--opcoes{% if erro %} campo--erro{% endif %}" id="campo-snc"
+                aria-describedby="ajuda-snc{% if erro %} erro-snc{% endif %}">
+        <legend>{{ _('Neuroatividade') }} ({{ _('SNC') }})</legend>
+        <p class="dica" id="ajuda-snc">{{ _('Escala HAVPU. Normal: Alerta.') }}</p>
+        {% if erro %}<p class="erro" id="erro-snc"><span class="sr">{{ _('Erro:') }} </span>{{ erro }}</p>{% endif %}
+        <div class="opcoes">
+          {% for nivel, nome in NIVEIS_SNC.items() %}
+          <label class="opcao">
+            <input type="radio" name="snc" value="{{ nivel }}"
+                   {% if valores.get('snc')|string == nivel|string %}checked{% endif %}>
+            <span><strong>{{ nivel }}</strong> — {{ _(nome) }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      {% else %}
+      <div class="campo{% if erro %} campo--erro{% endif %}">
+        <label for="campo-{{ s.chave }}">{{ _(s.nome) }} ({{ _(s.sigla) }})</label>
+        <p class="dica" id="ajuda-{{ s.chave }}">
+          {{ _('Em {unidade}. Normal: {normal}. Aceito: {minimo} a {maximo}.', unidade=_(s.unidade), normal=_(s.normal),
+               minimo=valor_sinal(s.chave, s.minimo), maximo=valor_sinal(s.chave, s.maximo)) }}
+        </p>
+        {% if erro %}<p class="erro" id="erro-{{ s.chave }}"><span class="sr">{{ _('Erro:') }} </span>{{ erro }}</p>{% endif %}
+        <div class="entrada">
+          <input type="text" id="campo-{{ s.chave }}" name="{{ s.chave }}"
+                 inputmode="{{ 'numeric' if s.inteiro else 'decimal' }}" autocomplete="off"
+                 value="{{ valores.get(s.chave, '') }}"
+                 aria-describedby="ajuda-{{ s.chave }}{% if erro %} erro-{{ s.chave }}{% endif %}"
+                 {% if erro %}aria-invalid="true"{% endif %}>
+          <span class="unidade" aria-hidden="true">{{ _(s.unidade_curta) }}</span>
+        </div>
+      </div>
+      {% endif %}
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+
+  <div class="acoes">
+    <button type="submit" class="botao botao--principal">{{ botao }}</button>
+    {{ caller() if caller is defined else '' }}
+  </div>
+</form>
+{% endmacro %}

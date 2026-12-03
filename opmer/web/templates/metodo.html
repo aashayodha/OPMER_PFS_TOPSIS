@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block titulo %}{{ _('Como funciona') }}{% endblock %}
+{% block conteudo %}
+<h1>{{ _('Como funciona o cálculo') }}</h1>
+
+<p class="lead">{{ _('O método híbrido PFS-TOPSIS transforma os sinais vitais e o nível de consciência, medidos em unidades diferentes, em um único número por paciente e ordena os pacientes do mais grave ao menos grave. São quatro etapas.') }}</p>
+
+<nav aria-labelledby="nesta-pagina" class="sumario">
+  <h2 id="nesta-pagina">{{ _('Nesta página') }}</h2>
+  <ol>
+    <li><a href="#etapa-1">{{ _('Transformar cada sinal em número fuzzy') }}</a></li>
+    <li><a href="#etapa-2">{{ _('Dar peso a cada sinal e somar') }}</a></li>
+    <li><a href="#etapa-3">{{ _('Comparar com o melhor e o pior caso') }}</a></li>
+    <li><a href="#etapa-4">{{ _('Ordenar a fila') }}</a></li>
+    <li><a href="#alarmes">{{ _('Sinais de alarme: regra de segurança') }}</a></li>
+    <li><a href="#samd">{{ _('Classificação regulatória: um SaMD didático') }}</a></li>
+    <li><a href="#desenvolvimento">{{ _('Como o aplicativo foi construído') }}</a></li>
+    <li><a href="#referencias">{{ _('Referências') }}</a></li>
+  </ol>
+</nav>
+
+<section id="etapa-1" aria-labelledby="t1">
+  <h2 id="t1">{{ _('1. Transformar cada sinal em número fuzzy') }}</h2>
+  <p>{{ _('Um mesmo valor pode ser "um pouco alto" ou "perigosamente alto" dependendo da
+  faixa. Por isso cada sinal é convertido em um <strong>Número Fuzzy de Imagem</strong>
+  (<span lang="en">Picture Fuzzy Number</span>, PFN), formado por três graus entre 0 e 1 que somam 1:') }}</p>
+  <ul>
+    <li>{{ _('<strong>μ, positivo</strong>: o quanto o sinal está normal;') }}</li>
+    <li>{{ _('<strong>ν, negativo</strong>: o quanto o sinal indica estado crítico;') }}</li>
+    <li>{{ _('<strong>η, neutro</strong>: o quanto há dúvida (alterado, mas não extremo).') }}</li>
+  </ul>
+  <details class="saiba-mais">
+    <summary>{{ _('Detalhes técnicos da etapa 1') }}</summary>
+    <p>{{ _('Cada sinal tem cinco termos (muito baixa, baixa, normal, alta, muito alta; ou os
+    cinco níveis da escala HAVPU), cada um descrito por uma curva gaussiana. O grau
+    positivo vem do termo "normal" (ou "alerta"); o negativo, dos termos extremos; o
+    neutro, dos intermediários. Se algum termo extremo passar de 0,1, o grau negativo
+    recebe +0,1, priorizando o risco. Por fim, os três graus são normalizados para
+    somar 1. Código: <code>opmer/nucleo/pfn.py</code>.') }}</p>
+    <p>{{ _('<strong>Valores além do limite do modelo.</strong> Cada curva cobre uma faixa
+    (por exemplo, PAS de 0 a 250 mmHg e PAD de 0 a 130 mmHg). Um valor acima do limite
+    é avaliado como o próprio limite: uma PAS de 280 mmHg conta como 250 mmHg, ou seja,
+    "muito alta". Na primeira versão da ferramenta esses valores recebiam grau zero e
+    não somavam risco; isso foi corrigido em dezembro de 2026.') }}</p>
+  </details>
+</section>
+
+<section id="etapa-2" aria-labelledby="t2">
+  <h2 id="t2">{{ _('2. Dar peso a cada sinal e somar') }}</h2>
+  <p>{{ _('Cada sinal recebe um peso de acordo com sua importância. Os sete números fuzzy
+  são multiplicados pelos pesos e somados: o resultado é um único trio (μ, ν, η) por paciente.') }}</p>
+  <table>
+    <caption>{{ _('Pesos dos sinais vitais (método MPSI-MARA, validados por emergencistas)') }}</caption>
+    <thead><tr><th scope="col">{{ _('Sinal') }}</th><th scope="col">{{ _('Peso') }}</th></tr></thead>
+    <tbody>
+      {% for s in SINAIS %}
+      <tr><th scope="row">{{ _(s.nome) }} ({{ _(s.sigla) }})</th><td class="num">{{ pesos[s.chave]|br }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p>{{ _('Os pesos são uma referência e podem ser ajustados a outros contextos clínicos.
+  Código: <code>opmer/nucleo/agregacao.py</code>.') }}</p>
+</section>
+
+<section id="etapa-3" aria-labelledby="t3">
+  <h2 id="t3">{{ _('3. Comparar com o melhor e o pior caso') }}</h2>
+  <p>{{ _('O método TOPSIS cria dois pontos de referência <strong>a partir dos próprios
+  pacientes do grupo</strong>:') }}</p>
+  <ul>
+    <li>{{ _('<strong>Solução Ideal Positiva (SIP)</strong>: o maior μ, o menor ν e o menor η do grupo;') }}</li>
+    <li>{{ _('<strong>Solução Ideal Negativa (SIN)</strong>: o menor μ, o maior ν e o maior η do grupo.') }}</li>
+  </ul>
+  <p>{{ _('Para cada paciente calcula-se a distância até a SIP (D+) e até a SIN (D−).') }}</p>
+</section>
+
+<section id="etapa-4" aria-labelledby="t4">
+  <h2 id="t4">{{ _('4. Ordenar a fila') }}</h2>
+  <p>{{ _('O coeficiente de proximidade <strong>Csi (ξ) = D− ÷ (D+ + D−)</strong> fica entre 0 e 1.
+  <strong>Quanto menor, mais perto da pior situação</strong>: esse paciente vai para o
+  início da fila. Como as referências dependem do grupo, a ordem é recalculada sempre
+  que um paciente entra, sai ou tem os sinais corrigidos.
+  Código: <code>opmer/nucleo/topsis.py</code>.') }}</p>
+  <p>{{ _('Para ver o método aplicado a muitos pacientes, veja o <a href="{url}">exemplo com 300 pacientes simulados</a>.', url=url_for('mapa') ~ '#exemplo-simulado') }}</p>
+</section>
+
+<section id="alarmes" aria-labelledby="t-alarmes">
+  <h2 id="t-alarmes">{{ _('Sinais de alarme: regra de segurança') }}</h2>
+  <p>{{ _('O Csi combina os sinais por média ponderada e compara os pacientes entre si. Por isso, um único sinal muito grave pode ficar diluído pelos outros, que estão normais: por exemplo, uma saturação de 84 % com todo o resto normal.') }}</p>
+  <p>{{ _('Para evitar isso, a fila usa uma regra simples e independente do Csi: <strong>um paciente com pelo menos um sinal de alarme vai para o início da fila</strong>. Entre os pacientes com alarme, e entre os sem alarme, vale a ordem do Csi. A posição só pelo Csi continua visível na fila, na análise de cada paciente e no arquivo CSV.') }}</p>
+  <div class="tabela-rolavel" role="region" aria-labelledby="cap-alarmes" tabindex="0">
+    <table>
+      <caption id="cap-alarmes">{{ _('Critérios de alarme (valores que recebem, sozinhos, a pontuação máxima no NEWS2)') }}</caption>
+      <thead><tr><th scope="col">{{ _('Sinal') }}</th><th scope="col">{{ _('Alarme quando') }}</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">{{ _(SINAIS[0].nome) }}</th><td>{{ _('níveis 1, 2 ou 3 (inconsciente, responde à dor ou responde à voz)') }}</td></tr>
+        {% for s in SINAIS if s.chave in LIMITES_ALARME %}
+        {% set baixo, alto = LIMITES_ALARME[s.chave] %}
+        <tr><th scope="row">{{ _(s.nome) }}</th>
+          <td>{% if baixo is not none %}≤ {{ valor_sinal(s.chave, baixo) }} {{ _(s.unidade_curta) }}{% endif %}{% if baixo is not none and alto is not none %} {{ _('ou') }} {% endif %}{% if alto is not none %}≥ {{ valor_sinal(s.chave, alto) }} {{ _(s.unidade_curta) }}{% endif %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p>{{ _('A pressão diastólica não faz parte do NEWS2 e não gera alarme. O nível 5 (hiperalerta, agitado) também não gera alarme sozinho: continua avaliado pelo Csi. Os limites são de referência, para uso didático, e podem ser ajustados no código: <code>opmer/nucleo/alertas.py</code>.') }}</p>
+</section>
+
+<section id="samd" aria-labelledby="t-samd">
+  <h2 id="t-samd">{{ _('Classificação regulatória: um SaMD didático') }}</h2>
+  <p>{{ _('Um <strong>Software como Dispositivo Médico</strong> (SaMD, <span lang="en">Software as a Medical Device</span>)
+  é um programa que, por si só, tem finalidade médica, como diagnosticar, prevenir, monitorar ou tratar doenças,
+  sem depender de um equipamento médico físico. No Brasil, o tema é tratado pela RDC nº 657/2022 da Anvisa,
+  e a classe de risco segue as regras da RDC nº 751/2022.') }}</p>
+  <p>{{ _('O OPMER atende a essa descrição: é um programa independente que interpreta sinais fisiológicos
+  (sinais vitais e nível de consciência) para indicar quais pacientes devem ser atendidos primeiro. Não é software embutido
+  em um equipamento (SiMD) nem um sistema apenas administrativo, como agenda ou faturamento.') }}</p>
+  <p class="aviso">{{ _('<strong>Esta é uma ferramenta didática.</strong> Foi feita para ensino e pesquisa,
+  para mostrar como o método PFS-TOPSIS funciona. Não foi notificada nem registrada na Anvisa e não deve ser
+  usada para decidir o atendimento de pacientes reais.') }}</p>
+
+  <h3>{{ _('Qual seria a classe de risco') }}</h3>
+  <p>{{ _('Se fosse oferecida para uso clínico, a classificação mais provável seria a
+  <strong>Classe III (alto risco)</strong>, sujeita a <strong>registro</strong> na Anvisa.
+  As Classes I e II são sujeitas a notificação; as Classes III e IV, a registro.') }}</p>
+  <ul>
+    <li>{{ _('<strong>Regra 11 da RDC nº 751/2022</strong>: o software fornece informação usada para decidir
+    a ordem do atendimento. Um erro na fila pode atrasar o atendimento de um paciente grave e causar
+    <strong>deterioração grave do estado de saúde</strong>, o que leva à Classe III.') }}</li>
+    <li>{{ _('Se o uso declarado fosse decidir a fila sozinho, sem a avaliação de um profissional, um atraso
+    poderia causar morte ou dano irreversível, e o enquadramento poderia subir para a <strong>Classe IV</strong>.
+    Por isso o OPMER se apresenta como apoio à decisão, nunca como substituto do julgamento clínico.') }}</li>
+    <li>{{ _('A parte da Regra 11 sobre monitoramento não se aplica: o OPMER não acompanha os sinais vitais
+    de forma contínua; usa valores medidos e digitados por um profissional.') }}</li>
+    <li>{{ _('Na estrutura internacional do IMDRF para SaMD, uma situação crítica (pronto-atendimento) combinada
+    com informação que orienta a conduta clínica corresponde à <strong>Categoria III</strong>.') }}</li>
+  </ul>
+  <p>{{ _('Esta classificação é uma análise dos autores a partir do texto das normas, não uma decisão da Anvisa.
+  O enquadramento oficial depende da finalidade de uso declarada pelo fabricante e da avaliação da Agência.') }}</p>
+</section>
+
+<section id="desenvolvimento" aria-labelledby="t-desenvolvimento">
+  <h2 id="t-desenvolvimento">{{ _('Como o aplicativo foi construído') }}</h2>
+  <ul>
+    <li>{{ _('<strong>Modelo em Python:</strong> o código do modelo PFS-TOPSIS foi escrito em Python e construído no <span lang="en">Google Colaboratory</span> (Google Colab), um ambiente gratuito do Google que executa notebooks Python no navegador, sem instalar nada no computador (Google, 2026; Bisong, 2019).') }}</li>
+    <li>{{ _('<strong>Aplicativo:</strong> a aplicação web foi criada com o Claude Code, ferramenta de programação assistida por inteligência artificial da Anthropic (Anthropic, 2026a), a partir do código desenvolvido no Google Colab. O cálculo continua em Python, na pasta <code>opmer/nucleo</code>, separado da interface, para que possa ser conferido linha a linha.') }}</li>
+    <li>{{ _('<strong>Interface web:</strong> a primeira versão do aplicativo usava o Streamlit (Snowflake, 2026). Nesta versão, a interface foi refeita com o Flask, um microframework web em Python (Pallets, 2024a; Grinberg, 2018), e com o sistema de modelos Jinja (Pallets, 2024b). Assim, as páginas são HTML comum, que funciona sem JavaScript e com leitores de tela, e o cálculo continua todo em Python.') }}</li>
+    <li>{{ _('<strong>Revisão e acessibilidade:</strong> o modelo de linguagem Claude (Anthropic, 2026b) foi usado como apoio na revisão do código e nos testes de acessibilidade: verificação de contraste, navegação só pelo teclado, testes com leitores de tela e conferência dos critérios da WCAG 2.2.') }}</li>
+  </ul>
+  <p>{{ _('As ferramentas de inteligência artificial foram usadas como apoio. Os autores revisaram o código, os textos e os resultados, e são os responsáveis pelo conteúdo.') }}</p>
+</section>
+
+<section id="referencias" aria-labelledby="t5">
+  <h2 id="t5">{{ _('Referências') }}</h2>
+  <ul class="referencias">
+    <li lang="en">{{ referencia_pesos }} <a href="{{ doi_pesos }}">{{ doi_pesos }}</a></li>
+    <li lang="pt-BR">Anvisa. <cite>Software como dispositivo médico: perguntas e respostas (RDC nº 657/2022)</cite>. <a href="https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2022/software-como-dispositivo-medico-perguntas-e-respostas">gov.br/anvisa</a></li>
+    <li lang="pt-BR">Anvisa. <cite>Resolução RDC nº 751, de 15 de setembro de 2022</cite> (classificação de risco, notificação e registro de dispositivos médicos; Anexo I, Regra 11). <a href="https://anvisalegis.datalegis.net/action/ActionDatalegis.php?acao=abrirTextoAto&amp;tipo=RDC&amp;numeroAto=00000751&amp;seqAto=000&amp;valorAno=2022&amp;orgao=RDC%2FDC%2FANVISA%2FMS&amp;codTipo=&amp;desItem=&amp;desItemFim=&amp;cod_menu=1696&amp;cod_modulo=134&amp;pesquisa=true">anvisalegis</a></li>
+    <li lang="en">Royal College of Physicians (2017). <cite>National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS</cite>. Updated report of a working party. London: RCP.</li>
+    <li lang="en">IMDRF SaMD Working Group (2014). <cite>Software as a Medical Device: Possible framework for risk categorization and corresponding considerations</cite> (IMDRF/SaMD WG/N12FINAL:2014).</li>
+    <li lang="en">Hwang, C. L., &amp; Yoon, K. (1981). <cite>Multiple attribute decision making: methods and applications</cite>. Springer. <a href="https://doi.org/10.1007/978-3-642-48318-9">https://doi.org/10.1007/978-3-642-48318-9</a></li>
+    <li lang="en">Tzeng, G. H., &amp; Huang, J. J. (2011). <cite>Multiple attribute decision making: methods and applications</cite>. CRC Press. <a href="https://doi.org/10.1201/b11032">https://doi.org/10.1201/b11032</a></li>
+    <li lang="en">Google (2026). <cite>Google Colaboratory</cite> [software]. <a href="https://colab.research.google.com/">https://colab.research.google.com/</a></li>
+    <li lang="en">Bisong, E. (2019). Google Colaboratory. In: <cite>Building Machine Learning and Deep Learning Models on Google Cloud Platform</cite> (pp. 59–64). Apress. <a href="https://doi.org/10.1007/978-1-4842-4470-8_7">https://doi.org/10.1007/978-1-4842-4470-8_7</a></li>
+    <li lang="en">Pallets (2024a). <cite>Flask</cite> (version 3.0) [software]. <a href="https://flask.palletsprojects.com/">https://flask.palletsprojects.com/</a></li>
+    <li lang="en">Pallets (2024b). <cite>Jinja</cite> (version 3.1) [software]. <a href="https://jinja.palletsprojects.com/">https://jinja.palletsprojects.com/</a></li>
+    <li lang="en">Grinberg, M. (2018). <cite>Flask Web Development: Developing Web Applications with Python</cite> (2nd ed.). O'Reilly Media.</li>
+    <li lang="en">Snowflake (2026). <cite>Streamlit</cite> [software]. <a href="https://streamlit.io/">https://streamlit.io/</a></li>
+    <li lang="en">Anthropic (2026a). <cite>Claude Code</cite> [software]. <a href="https://www.anthropic.com/claude-code">https://www.anthropic.com/claude-code</a></li>
+    <li lang="en">Anthropic (2026b). <cite>Claude</cite> (Opus 5.5) [large language model]. <a href="https://claude.ai">https://claude.ai</a></li>
+  </ul>
+</section>
+{% endblock %}

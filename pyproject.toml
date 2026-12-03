@@ -1,0 +1,30 @@
+[project]
+name = "opmer-pfs-topsis"
+version = "2.1.0"
+description = "SaMD didático de triagem no pronto-atendimento por sinais vitais e nível de consciência, pelo método híbrido PFS-TOPSIS."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Antonio Sergio da Silva" },
+  { name = "Marcos dos Santos" },
+  { name = "Carlos Francisco Simões Gomes" },
+]
+keywords = ["triagem", "pronto-atendimento", "PFS-TOPSIS", "fuzzy", "MCDA", "SaMD", "acessibilidade"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Framework :: Flask",
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Natural Language :: Portuguese (Brazilian)",
+]
+dependencies = ["flask>=3.0,<4", "numpy>=1.26"]
+
+[project.urls]
+"Código-fonte" = "https://github.com/aashayodha/OPMER_PFS_TOPSIS"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

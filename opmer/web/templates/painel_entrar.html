@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Painel dos autores{% endblock %}
+{% block conteudo %}
+<h1>Painel dos autores</h1>
+<p>Métricas de uso e resultados da pesquisa de satisfação. Acesso restrito aos autores.</p>
+{% if erro %}<p class="aviso aviso--erro" role="alert">Senha incorreta.</p>{% endif %}
+<form method="post" action="{{ url_for('painel') }}">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <div class="campo">
+    <label for="senha">Senha do painel</label>
+    <div class="entrada"><input type="password" id="senha" name="senha" autocomplete="current-password" required></div>
+  </div>
+  <p class="acoes"><button type="submit" class="botao botao--principal">Entrar</button></p>
+</form>
+{% endblock %}

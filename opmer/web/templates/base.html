@@ -1,0 +1,131 @@
+{% set idioma = idioma_atual() %}<!DOCTYPE html>
+<html lang="{{ idioma.codigo }}" dir="{{ idioma.direcao }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}{% endblock %} — OPMER PFS-TOPSIS</title>
+  <meta name="description" content="{{ _('Ferramenta de apoio à triagem em pronto-atendimento pelo método híbrido PFS-TOPSIS.') }}">
+  {# Aplica as preferências de leitura antes de desenhar a página (sem "piscar"). #}
+  <script src="{{ url_for('static', filename='js/preferencias.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/opmer.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/impressao.css') }}" media="print">
+</head>
+<body{% if limpar_rascunho %} data-limpar-rascunho="{{ limpar_rascunho }}"{% endif %}
+      data-t-descartar="{{ _('Descartar rascunho') }}"
+      data-t-descartado="{{ _('Rascunho descartado.') }}"
+      data-t-restaurado="{{ _('Restauramos os valores que você tinha digitado e ainda não salvou.') }}">
+  <a class="pular" href="#conteudo">{{ _('Ir para o conteúdo principal') }}</a>
+
+  <header class="topo">
+    <div class="limite topo__linha">
+      <p class="marca">
+        <a href="{{ url_for('inicio') }}">
+          <span class="marca__nome">OPMER PFS-TOPSIS</span>
+          <span class="marca__sub">{{ _('Triagem por sinais vitais e nível de consciência') }}</span>
+        </a>
+      </p>
+
+      <div class="topo__ferramentas">
+        {# Troca de idioma: funciona sem JavaScript (details nativo + links). #}
+        <details class="prefs idiomas">
+          <summary><span aria-hidden="true">🌐 </span>{{ _('Idioma') }}: <span lang="{{ idioma.codigo }}">{{ idioma.nome }}</span></summary>
+          <nav class="prefs__painel" aria-label="{{ _('Idioma') }}">
+            <ul>
+              {% for i in IDIOMAS.values() %}
+              <li><a href="{{ url_for('trocar_idioma', codigo=i.codigo, volta=request.full_path.rstrip('?')) }}"
+                     lang="{{ i.codigo }}" hreflang="{{ i.codigo }}" dir="{{ i.direcao }}"
+                     {% if i.codigo == idioma.codigo %}aria-current="true"{% endif %}>{{ i.nome }}</a></li>
+              {% endfor %}
+            </ul>
+          </nav>
+        </details>
+
+        <details class="prefs" id="preferencias" hidden>
+          <summary>{{ _('Preferências de leitura') }}</summary>
+          <div class="prefs__painel">
+            <fieldset>
+              <legend>{{ _('Tamanho do texto') }}</legend>
+              <label><input type="radio" name="tamanho" value="normal"> {{ _('Normal') }}</label>
+              <label><input type="radio" name="tamanho" value="grande"> {{ _('Grande') }}</label>
+              <label><input type="radio" name="tamanho" value="maior"> {{ _('Maior') }}</label>
+            </fieldset>
+            <fieldset>
+              <legend>{{ _('Visual') }}</legend>
+              <label><input type="checkbox" name="contraste"> {{ _('Alto contraste') }}</label>
+              <label><input type="checkbox" name="espacamento"> {{ _('Espaçamento ampliado') }}</label>
+            </fieldset>
+            <p class="dica">{{ _('As preferências ficam salvas neste navegador.') }}</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <nav class="menu" aria-label="{{ _('Menu principal') }}">
+      <ul class="limite">
+        {% for rota, rotulo in MENU %}
+        <li><a href="{{ url_for(rota) }}"{% if pagina == rota %} aria-current="page"{% endif %}>
+          {{ _(rotulo) }}{% if rota == 'pacientes' and total_pacientes %} <span class="contagem">({{ total_pacientes }}<span class="sr"> {{ _('registrados') }}</span>)</span>{% endif %}
+        </a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1" class="limite">
+    {% if idioma.codigo != PADRAO %}
+    <p class="aviso aviso--traducao">{{ _('Esta página foi traduzida automaticamente do português. Em caso de dúvida, vale o texto original.') }}
+      <a href="{{ url_for('trocar_idioma', codigo=PADRAO, volta=request.full_path.rstrip('?')) }}" lang="pt-BR" hreflang="pt-BR">Ver em português</a></p>
+    {% endif %}
+
+    {% if etapa %}
+    <nav class="etapas" aria-label="{{ _('Etapas da triagem') }}">
+      <ol>
+        {% for chave, rotulo in ETAPAS %}
+        {% set atual = (chave == etapa) %}
+        <li{% if atual %} aria-current="step" class="atual"{% endif %}>
+          <span class="etapas__num" aria-hidden="true">{{ loop.index }}</span>
+          {% if chave == 'detalhe' or atual %}<span>{{ _(rotulo) }}</span>{% else %}<a href="{{ url_for(chave) }}">{{ _(rotulo) }}</a>{% endif %}
+          {% if atual %}<span class="sr"> {{ _('(etapa atual)') }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </nav>
+    {% endif %}
+
+    <div class="avisos" role="status">
+      {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+      <p class="aviso aviso--{{ categoria }}">{{ mensagem }}</p>
+      {% endfor %}
+    </div>
+
+    {% if convite_pesquisa %}
+    <aside class="convite-pesquisa" aria-labelledby="convite-titulo">
+      <h2 id="convite-titulo">{{ _('Antes de sair, pode avaliar a ferramenta?') }}</h2>
+      <p>{{ _('Pesquisa anônima e voluntária, de cerca de 2 minutos. Não pedimos nenhum dado que identifique você.') }}</p>
+      <form method="post" action="{{ url_for('pesquisa_depois') }}" class="acoes">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="volta" value="{{ request.full_path.rstrip('?') }}">
+        <a class="botao botao--principal" href="{{ url_for('avaliar') }}">{{ _('Responder à pesquisa') }}</a>
+        <button type="submit" class="botao botao--secundario">{{ _('Agora não') }}</button>
+      </form>
+    </aside>
+    {% endif %}
+
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <footer class="rodape">
+    <div class="limite">
+      <p>{{ _('<strong>Ferramenta de apoio à decisão.</strong> Não substitui o julgamento clínico: considere sempre o contexto completo do paciente.') }}</p>
+      <p>{{ _('Como citar:') }} <span lang="pt-BR">Silva, A. S., Santos, M. dos, &amp; Gomes, C. F. S. (2026). <cite>OPMER PFS-TOPSIS</cite>, v2.1.0.</span></p>
+      <p>{{ _('O presente trabalho foi realizado com apoio da Coordenação de Aperfeiçoamento de Pessoal de Nível Superior – Brasil (CAPES) – Código de Financiamento 001.') }}</p>
+      <p>{{ _('© {ano} Universidade Federal Fluminense e Instituto Prevent Senior. Uso acadêmico permitido com citação da fonte.', ano=ano) }}
+        <a href="{{ url_for('acessibilidade') }}">{{ _('Declaração de acessibilidade') }}</a> ·
+        <a href="{{ url_for('privacidade') }}"{% if pagina == 'privacidade' %} aria-current="page"{% endif %}>{{ _('Privacidade') }}</a> ·
+        <a href="{{ url_for('avaliar') }}">{{ _('Avaliar a ferramenta') }}</a>.</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/opmer.js') }}" defer></script>
+</body>
+</html>

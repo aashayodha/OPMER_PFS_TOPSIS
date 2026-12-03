@@ -1,0 +1,13 @@
+# Dependências para DESENVOLVER e TESTAR
+-r requirements.txt
+pytest>=7.4
+
+# Teste de equivalência com o algoritmo original (scikit-fuzzy)
+pandas>=2.2
+scikit-fuzzy>=0.5
+scipy>=1.13
+networkx>=3.3
+
+# Geração do vídeo tutorial (opcional)
+pillow>=10.0
+opencv-python>=4.9
