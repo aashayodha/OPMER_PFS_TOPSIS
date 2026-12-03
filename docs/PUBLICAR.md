@@ -19,6 +19,25 @@ A ferramenta é uma aplicação Flask comum. Ela precisa de:
 
 ## Opção 1 — PythonAnywhere (recomendada)
 
+### Caminho rápido (com o script)
+
+1. Crie a conta e, na aba **Web**, clique em *Add a new web app* → *Next* → *Manual configuration*
+   → *Python 3.12*.
+2. Abra um console **Bash** e rode:
+   ```bash
+   git clone https://github.com/aashayodha/OPMER_PFS_TOPSIS.git
+   bash OPMER_PFS_TOPSIS/deploy/pythonanywhere.sh
+   ```
+   O script instala tudo, gera a chave secreta, pede a senha do painel (sem mostrá-la) e escreve o
+   arquivo WSGI. Os segredos ficam em `~/opmer.env`, fora do repositório.
+3. Na aba **Web**: em *Virtualenv* informe `/home/SEU_USUARIO/.virtualenvs/opmer`; em *Static files*
+   acrescente a URL `/static/` → `/home/SEU_USUARIO/OPMER_PFS_TOPSIS/opmer/web/static/`; ative
+   *Force HTTPS*; clique em **Reload**.
+
+Para atualizar depois de um novo commit, basta rodar o script de novo.
+
+### Caminho manual
+
 1. Crie uma conta em <https://www.pythonanywhere.com> (o plano gratuito serve para começar).
    O endereço será `https://SEU_USUARIO.pythonanywhere.com`.
 2. Abra um console **Bash** (aba *Consoles*) e rode:
