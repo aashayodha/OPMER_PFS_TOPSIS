@@ -72,7 +72,7 @@ Para atualizar depois de um novo commit, basta rodar o script de novo.
 **Reload** na aba Web.
 
 **Atenção ao plano gratuito:** é preciso entrar no painel do PythonAnywhere e clicar em
-*"Run until 3 months from today"* pelo menos uma vez a cada 3 meses, senão o site é desligado.
+*"Run until 1 month from today"* pelo menos uma vez por mês, senão o site é desligado (o PythonAnywhere também manda um e-mail de aviso antes).
 
 ---
 
