@@ -64,6 +64,7 @@ O `Dockerfile` já está pronto. Configure no serviço:
 - **Variáveis de ambiente:** `OPMER_CHAVE_SECRETA`, `OPMER_PAINEL_SENHA`, `OPMER_HTTPS=1`
   (as demais já vêm do Dockerfile);
 - **Disco permanente** montado em `/dados`;
+- **Atenção:** com `OPMER_HTTPS=1`, a aplicação não inicia sem `OPMER_CHAVE_SECRETA`;
 - **Uma única instância** (não use escalonamento horizontal: os pacientes ficam na memória).
 
 Para testar localmente:

@@ -132,3 +132,46 @@ def test_resumo_agrega(tmp_path):
     r = m.resumo()
     assert r["n_respostas"] == 2 and r["sus_medio"] == 75 and r["satisfacao_media"] == 3
     assert r["acoes"]["pesquisa_respondida"] == 2
+
+
+def test_painel_bloqueia_apos_5_senhas_erradas(app, cliente):
+    for _ in range(5):
+        assert cliente.post("/painel", data={"csrf": cliente.csrf, "senha": "errada"}).status_code == 403
+    r = cliente.post("/painel", data={"csrf": cliente.csrf, "senha": "senha-de-teste"})
+    assert r.status_code == 429 and "Muitas tentativas" in r.get_data(as_text=True)
+    # outra origem continua podendo entrar
+    r = cliente.post("/painel", data={"csrf": cliente.csrf, "senha": "senha-de-teste"},
+                     environ_base={"REMOTE_ADDR": "10.0.0.2"})
+    assert r.status_code == 302
+
+
+def test_senha_com_acento_nao_quebra(app, cliente):
+    assert cliente.post("/painel", data={"csrf": cliente.csrf, "senha": "çã€"}).status_code == 403
+
+
+def test_pesquisa_limita_respostas_por_origem(app):
+    for i in range(6):
+        c = app.test_client()          # cada cliente é uma sessão nova, mesma origem
+        c.get("/")
+        with c.session_transaction() as s:
+            csrf = s["csrf"]
+        r = c.post("/avaliar", data={"csrf": csrf, "satisfacao": "4"})
+        assert r.status_code == (200 if i < 5 else 429)
+    with banco(app) as b:
+        assert b.execute("SELECT COUNT(*) FROM respostas").fetchone()[0] == 5
+
+
+def test_producao_exige_chave_secreta(tmp_path, monkeypatch):
+    monkeypatch.setenv("OPMER_DADOS", str(tmp_path))
+    monkeypatch.setenv("OPMER_HTTPS", "1")
+    monkeypatch.delenv("OPMER_CHAVE_SECRETA", raising=False)
+    with pytest.raises(RuntimeError, match="OPMER_CHAVE_SECRETA"):
+        criar_app()
+    monkeypatch.setenv("OPMER_CHAVE_SECRETA", "x" * 64)
+    assert criar_app().config["SESSION_COOKIE_SECURE"] is True
+
+
+def test_rodape_coerente_com_a_licenca_mit(cliente):
+    html = cliente.get("/").get_data(as_text=True)
+    assert "licença MIT" in html and "Uso acadêmico permitido" not in html
+    assert 'href="https://github.com/aashayodha/OPMER_PFS_TOPSIS"' in html

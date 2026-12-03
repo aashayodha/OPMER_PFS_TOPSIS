@@ -3,6 +3,18 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o
 [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.1.1] — 2026-12-03
+
+### Segurança
+- Limite de tentativas: o painel bloqueia a origem após 5 senhas erradas em 15 minutos, e a pesquisa
+  aceita no máximo 5 respostas por hora da mesma origem (resumo irreversível do IP, só em memória).
+- Em produção (`OPMER_HTTPS=1`), a aplicação não inicia sem `OPMER_CHAVE_SECRETA`.
+- Senhas com acentos no painel não causam mais erro.
+
+### Corrigido
+- O rodapé dizia "uso acadêmico permitido com citação", em conflito com a licença MIT; agora informa a
+  licença MIT e traz o link para o código-fonte.
+
 ## [2.1.0] — 2026-12-03
 
 ### Adicionado

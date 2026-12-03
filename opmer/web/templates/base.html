@@ -117,9 +117,10 @@
   <footer class="rodape">
     <div class="limite">
       <p>{{ _('<strong>Ferramenta de apoio à decisão.</strong> Não substitui o julgamento clínico: considere sempre o contexto completo do paciente.') }}</p>
-      <p>{{ _('Como citar:') }} <span lang="pt-BR">Silva, A. S., Santos, M. dos, &amp; Gomes, C. F. S. (2026). <cite>OPMER PFS-TOPSIS</cite>, v2.1.0.</span></p>
+      <p>{{ _('Como citar:') }} <span lang="pt-BR">Silva, A. S., Santos, M. dos, &amp; Gomes, C. F. S. (2026). <cite>OPMER PFS-TOPSIS</cite>, v2.1.1.</span></p>
       <p>{{ _('O presente trabalho foi realizado com apoio da Coordenação de Aperfeiçoamento de Pessoal de Nível Superior – Brasil (CAPES) – Código de Financiamento 001.') }}</p>
-      <p>{{ _('© {ano} Universidade Federal Fluminense e Instituto Prevent Senior. Uso acadêmico permitido com citação da fonte.', ano=ano) }}
+      <p>{{ _('© 2025–{ano} Antonio Sergio da Silva, Marcos dos Santos e Carlos Francisco Simões Gomes (Universidade Federal Fluminense e Instituto Prevent Senior). Código aberto sob a <a href="{licenca}">licença MIT</a>: pode ser usado, copiado e modificado, mantendo o aviso de direitos autorais.', ano=ano, licenca='https://github.com/aashayodha/OPMER_PFS_TOPSIS/blob/main/LICENSE') }}
+        <a href="https://github.com/aashayodha/OPMER_PFS_TOPSIS">{{ _('Código-fonte no GitHub') }}</a> ·
         <a href="{{ url_for('acessibilidade') }}">{{ _('Declaração de acessibilidade') }}</a> ·
         <a href="{{ url_for('privacidade') }}"{% if pagina == 'privacidade' %} aria-current="page"{% endif %}>{{ _('Privacidade') }}</a> ·
         <a href="{{ url_for('avaliar') }}">{{ _('Avaliar a ferramenta') }}</a>.</p>

@@ -29,6 +29,7 @@ from .alarmes import textos_alarme, valor_sinal
 from .amostra import avaliacao_simulada, quadrantes, resumo_por_nivel
 from .armazenamento import Armazenamento
 from .grafico import grafico_dispersao
+from .limites import LimiteTentativas, origem
 from .i18n import IDIOMAS, N_, PADRAO, _, idioma_atual, numero
 from .metricas import (ACOES, ESCALA_CONCORDANCIA, ESCALA_SATISFACAO, ITENS_SUS, LIMITE_COMENTARIO,
                        PERFIS, REFERENCIA_SUS, Metricas, Resposta)
@@ -74,11 +75,18 @@ def criar_app() -> Flask:
         # Em produção (HTTPS), o cookie de sessão só trafega cifrado.
         SESSION_COOKIE_SECURE=os.environ.get("OPMER_HTTPS") == "1",
     )
+    if os.environ.get("OPMER_HTTPS") == "1" and not os.environ.get("OPMER_CHAVE_SECRETA"):
+        # Sem chave fixa, cada reinício do servidor invalida todas as sessões abertas.
+        raise RuntimeError("Em produção (OPMER_HTTPS=1), defina OPMER_CHAVE_SECRETA. Veja .env.exemplo.")
     if os.environ.get("OPMER_PROXY") == "1":  # atrás de um proxy reverso (PythonAnywhere, Render...)
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
     metricas = Metricas()
     app.extensions["metricas"] = metricas
     senha_painel = os.environ.get("OPMER_PAINEL_SENHA", "")
+    # Painel: 5 senhas erradas em 15 minutos bloqueiam a origem por esse tempo.
+    limite_painel = LimiteTentativas(maximo=5, janela_segundos=15 * 60)
+    # Pesquisa: no máximo 5 respostas por hora vindas da mesma origem.
+    limite_pesquisa = LimiteTentativas(maximo=5, janela_segundos=60 * 60)
     app.jinja_env.filters["br"] = numero
     app.jinja_env.globals.update(
         MENU=MENU, ETAPAS=ETAPAS, SINAIS=SINAIS, NIVEIS_SNC=NIVEIS_SNC,
@@ -280,12 +288,16 @@ def criar_app() -> Flask:
         if session.get("pesquisa_ok"):
             flash(_("Você já respondeu à pesquisa nesta sessão. Obrigado!"), "info")
             return redirect(url_for("inicio"))
+        quem = origem(request.remote_addr)
+        if limite_pesquisa.bloqueado(quem):
+            abort(429)
         resposta = _ler_resposta(request.form)
         if resposta.satisfacao is None and resposta.perfil is None and not resposta.comentario \
                 and all(v is None for v in resposta.itens):
             flash(_("Nenhuma pergunta foi respondida, então nada foi enviado. Se quiser, responda pelo menos uma."), "erro")
             return redirect(url_for("avaliar"))
         metricas.salvar_resposta(resposta, g.idioma)
+        limite_pesquisa.registrar(quem)
         session["pesquisa_ok"] = True
         return render_template("obrigado.html", pagina="avaliar")
 
@@ -306,9 +318,14 @@ def criar_app() -> Flask:
     def painel():
         autorizado = exigir_painel()
         if request.method == "POST":
-            if hmac.compare_digest(request.form.get("senha", ""), senha_painel):
+            quem = origem(request.remote_addr)
+            if limite_painel.bloqueado(quem):
+                abort(429)
+            if hmac.compare_digest(request.form.get("senha", "").encode(), senha_painel.encode()):
+                limite_painel.zerar(quem)
                 session["painel"] = True
                 return redirect(url_for("painel"))
+            limite_painel.registrar(quem)
             return render_template("painel_entrar.html", pagina=None, erro=True), 403
         if not autorizado:
             return render_template("painel_entrar.html", pagina=None, erro=False)
@@ -359,6 +376,11 @@ def criar_app() -> Flask:
     def nao_encontrado(e):
         return render_template("erro.html", pagina=None, titulo=_("Página não encontrada"),
                                texto=_("O endereço não existe ou o paciente foi excluído.")), 404
+
+    @app.errorhandler(429)
+    def muitas_tentativas(e):
+        return render_template("erro.html", pagina=None, titulo=_("Muitas tentativas"),
+                               texto=_("Recebemos muitas tentativas seguidas deste endereço. Espere alguns minutos e tente de novo.")), 429
 
     @app.errorhandler(400)
     def requisicao_invalida(e):
