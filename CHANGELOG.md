@@ -3,6 +3,13 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o
 [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Adicionado
+- `analises/analise_artigo.py`: reproduz os resultados do artigo com a amostra simulada (posição por
+  nível HAVPU, comparação com o NEWS2, sensibilidade aos pesos e exemplo de diluição de um sinal
+  crítico). Rode com `python -m analises.analise_artigo`.
+
 ## [2.1.1] — 2026-12-03
 
 ### Segurança
