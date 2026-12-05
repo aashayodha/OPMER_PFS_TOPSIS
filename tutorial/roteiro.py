@@ -23,7 +23,7 @@ ERRO = dict(snc=4, fr="16a", sato2=130, fc=78, pas=120, pad=80, tc="")
 # Ajustes de pronúncia (só para a voz Luciana).
 PRONUNCIA = {
     "OPMER PFS-TOPSIS": "Ópmer, pê éfe ésse tópsis",
-    "HAVPU": "agá, á, vê, pê, u",
+    "AVPU-H": "agá, á, vê, pê, u",
     "Csi": "cê ésse í",
     "CSV": "cê ésse vê",
     "SatO₂": "saturação",
@@ -88,7 +88,7 @@ CENAS = [
              tela("/pacientes", VAZIO), "main h1, #novo, #novo + p", "#novo + p"),
             ("O formulário é dividido por partes do corpo: consciência, respiração, circulação e temperatura.",
              tela("/pacientes", VAZIO), ".grupo:nth-of-type(1), .grupo:nth-of-type(2)", None),
-            ("Em consciência, escolha o nível na escala HAVPU: de 1, inconsciente, até 5, hiperalerta. O normal é o nível 4, alerta.",
+            ("Em consciência, escolha o nível na escala AVPU-H: de 1, inconsciente, até 5, hiperalerta. O normal é o nível 4, alerta.",
              tela("/pacientes", VAZIO), ".grupo:nth-of-type(1)", "#campo-snc .opcoes"),
             ("Nos outros campos, digite o valor medido. Abaixo de cada nome aparecem a unidade, a faixa normal e os valores aceitos.",
              tela("/pacientes", VAZIO), ".grupo:nth-of-type(2)", "#ajuda-fr"),

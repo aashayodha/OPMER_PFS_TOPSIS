@@ -37,7 +37,7 @@
       <fieldset class="campo campo--opcoes{% if erro %} campo--erro{% endif %}" id="campo-snc"
                 aria-describedby="ajuda-snc{% if erro %} erro-snc{% endif %}">
         <legend>{{ _('Neuroatividade') }} ({{ _('SNC') }})</legend>
-        <p class="dica" id="ajuda-snc">{{ _('Escala HAVPU. Normal: Alerta.') }}</p>
+        <p class="dica" id="ajuda-snc">{{ _('Escala AVPU-H. Normal: Alerta.') }}</p>
         {% if erro %}<p class="erro" id="erro-snc"><span class="sr">{{ _('Erro:') }} </span>{{ erro }}</p>{% endif %}
         <div class="opcoes">
           {% for nivel, nome in NIVEIS_SNC.items() %}

@@ -9,7 +9,7 @@
 
 Software como dispositivo médico (**SaMD**) **didático** que ordena os pacientes do
 pronto-atendimento do mais grave ao menos grave, a partir dos **sinais vitais e do nível de
-consciência** (escala HAVPU; frequência respiratória, saturação de oxigênio, frequência cardíaca,
+consciência** (escala AVPU-H; frequência respiratória, saturação de oxigênio, frequência cardíaca,
 pressão arterial sistólica e diastólica e temperatura), pelo método híbrido **PFS-TOPSIS**
 (números fuzzy de imagem + TOPSIS), com uma **regra de segurança** baseada no NEWS2.
 

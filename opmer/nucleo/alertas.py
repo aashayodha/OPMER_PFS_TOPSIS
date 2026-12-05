@@ -11,7 +11,7 @@ fila usa uma regra de segurança, independente do Csi:
 Os limites são os valores que recebem, sozinhos, a pontuação máxima (3) no
 NEWS2 (Royal College of Physicians, National Early Warning Score 2, 2017).
 A pressão diastólica não entra no NEWS2 e não gera alerta. O nível 5 da
-escala HAVPU (hiperalerta/agitado) não equivale à "confusão nova" do NEWS2 e
+escala AVPU-H (hiperalerta/agitado) não equivale à "confusão nova" do NEWS2 e
 também não gera alerta sozinho: continua avaliado pelo Csi.
 
 Os limites são de referência para uso didático e podem ser ajustados em
@@ -34,7 +34,7 @@ LIMITES: dict[str, tuple[float | None, float | None]] = {
     "tc": (35.0, None),  # °C
 }
 
-# Níveis HAVPU que geram alerta: 1 inconsciente, 2 responde à dor, 3 responde à voz.
+# Níveis AVPU-H que geram alerta: 1 inconsciente, 2 responde à dor, 3 responde à voz.
 NIVEIS_SNC_ALERTA = (1, 2, 3)
 
 # Modelos das mensagens (traduzidos pela interface; aqui ficam em português).

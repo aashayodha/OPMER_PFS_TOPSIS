@@ -1,4 +1,4 @@
-"""Gera a amostra SIMULADA de 300 pacientes: 60 em cada nível de consciência (HAVPU).
+"""Gera a amostra SIMULADA de 300 pacientes: 60 em cada nível de consciência (AVPU-H).
 
 Uso:
     python3 -m opmer.dados.gerar_simulada
@@ -23,7 +23,7 @@ from pathlib import Path
 POR_NIVEL, SEMENTE = 60, 2026
 SAIDA = Path(__file__).resolve().parent / "amostra_simulada_300.csv"
 
-# nível HAVPU → sinal → (mínimo, máximo)
+# nível AVPU-H → sinal → (mínimo, máximo)
 FAIXAS: dict[int, dict[str, tuple[float, float]]] = {
     1: {"fr": (6, 30), "sato2": (80, 94), "fc": (40, 140), "pas": (70, 200), "pad": (40, 110), "tc": (34.5, 39.5)},  # inconsciente
     2: {"fr": (10, 30), "sato2": (85, 96), "fc": (50, 130), "pas": (80, 190), "pad": (45, 105), "tc": (35.0, 39.5)},  # responde à dor

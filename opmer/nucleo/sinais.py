@@ -31,7 +31,7 @@ class SinalVital:
         return float(self.passo).is_integer()
 
 
-# Níveis da escala HAVPU usada para a neuroatividade (SNC).
+# Níveis da escala AVPU-H usada para a neuroatividade (SNC).
 NIVEIS_SNC: dict[int, str] = {
     1: "Inconsciente (não responde)",
     2: "Responde à dor",
@@ -42,10 +42,10 @@ NIVEIS_SNC: dict[int, str] = {
 
 SINAIS: tuple[SinalVital, ...] = (
     SinalVital(
-        "snc", "Neuroatividade", "SNC", "nível na escala HAVPU", "HAVPU",
+        "snc", "Neuroatividade", "SNC", "nível na escala AVPU-H", "AVPU-H",
         1, 5, 1, "Alerta (nível 4) ou Glasgow 15",
         "Nível de consciência e resposta a estímulos externos.",
-        "Escala HAVPU (hiperalerta, alerta, voz, dor, inconsciente) ou Glasgow.",
+        "Escala AVPU-H (hiperalerta, alerta, voz, dor, inconsciente) ou Glasgow.",
         "Neuroatividade (SNC)",
     ),
     SinalVital(

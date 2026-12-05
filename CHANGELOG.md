@@ -13,6 +13,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
   `docs/artigo/additional_files` (parâmetros das funções de pertinência, script de análise e coorte
   simulada com o gerador), lendo os valores direto do código.
 
+### Alterado
+- A escala de nível de consciência passa a se chamar **AVPU-H** (antes HAVPU) em todas as telas, nas
+  oito traduções e na documentação, como no artigo.
+
 ## [2.1.1] — 2026-12-03
 
 ### Segurança

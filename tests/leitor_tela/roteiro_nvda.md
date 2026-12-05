@@ -41,7 +41,7 @@ Para cada passo, anote **OK** ou **Falha** e copie a fala quando ela for diferen
 | Ação | Esperado |
 |---|---|
 | Indicador de etapas | Lista com 3 itens; o atual lido como “etapa atual” (aria-current="step"). |
-| `F` até o primeiro campo | Grupo “Consciência”, grupo “Neuroatividade (SNC)”, descrição “Escala HAVPU. Normal: Alerta.”, rádio “1 — Inconsciente (não responde), 1 de 5”. |
+| `F` até o primeiro campo | Grupo “Consciência”, grupo “Neuroatividade (SNC)”, descrição “Escala AVPU-H. Normal: Alerta.”, rádio “1 — Inconsciente (não responde), 1 de 5”. |
 | Setas dentro do grupo de rádios | Muda a opção e lê cada uma; nenhuma vem marcada. |
 | `Tab` até “Frequência respiratória (FR)” | “Grupo Respiração, Frequência respiratória (FR), editar, Em respirações por minuto. Normal: 12 a 20 rpm. Aceito: 0 a 50.” A unidade “rpm” **não** é lida de novo (aria-hidden). |
 | Repetir nos demais campos | Cada campo tem rótulo, unidade, faixa normal e faixa aceita; temperatura no grupo “Temperatura”. |

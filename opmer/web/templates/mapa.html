@@ -82,7 +82,7 @@ data-mapa data-t-paciente="{{ _('Paciente').unescape() }}" data-t-posicao="{{ _(
 <section id="exemplo-simulado" aria-labelledby="t-simulado">
   <h2 id="t-simulado">{{ _('Exemplo: 300 pacientes com dados clínicos simulados meramente ilustrativos') }}</h2>
 
-  <p>{{ _('Para mostrar como o mapa se comporta com muitos pacientes e como o método trata cada nível de consciência, criamos <strong>{n} pacientes fictícios</strong>: {por} em cada um dos cinco níveis da escala HAVPU. Os sinais vitais foram sorteados dentro de faixas compatíveis com cada nível; por exemplo, o paciente inconsciente pode estar em choque ou em crise hipertensiva, e o agitado tende a ter frequência cardíaca e pressão altas. Os pacientes recebem os códigos S1 a S{n}.', n=simulada.resultados|length, por=niveis[0].total) }}</p>
+  <p>{{ _('Para mostrar como o mapa se comporta com muitos pacientes e como o método trata cada nível de consciência, criamos <strong>{n} pacientes fictícios</strong>: {por} em cada um dos cinco níveis da escala AVPU-H. Os sinais vitais foram sorteados dentro de faixas compatíveis com cada nível; por exemplo, o paciente inconsciente pode estar em choque ou em crise hipertensiva, e o agitado tende a ter frequência cardíaca e pressão altas. Os pacientes recebem os códigos S1 a S{n}.', n=simulada.resultados|length, por=niveis[0].total) }}</p>
   <p class="aviso aviso--info">{{ _('<strong>Dados clínicos simulados, meramente ilustrativos: nenhum destes pacientes é real.</strong> As faixas usadas no sorteio estão em <code>opmer/dados/gerar_simulada.py</code> e podem ser ajustadas.') }}</p>
 
   <figure class="figura" id="figura-simulada" {{ textos_mapa() }}>
