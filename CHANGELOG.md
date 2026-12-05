@@ -9,6 +9,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - `analises/analise_artigo.py`: reproduz os resultados do artigo com a amostra simulada (posição por
   nível HAVPU, comparação com o NEWS2, sensibilidade aos pesos e exemplo de diluição de um sinal
   crítico). Rode com `python -m analises.analise_artigo`.
+- `analises/arquivos_adicionais.py`: gera os Additional files 1 a 3 do artigo em
+  `docs/artigo/additional_files` (parâmetros das funções de pertinência, script de análise e coorte
+  simulada com o gerador), lendo os valores direto do código.
 
 ## [2.1.1] — 2026-12-03
 
