@@ -16,6 +16,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ### Alterado
 - A escala de nível de consciência passa a se chamar **AVPU-H** (antes HAVPU) em todas as telas, nas
   oito traduções e na documentação, como no artigo.
+- A página inicial informa o significado do nome: OPMER, *Older Patient Monitoring Emergency Response*.
 
 ## [2.1.1] — 2026-12-03
 
