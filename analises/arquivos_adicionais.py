@@ -35,7 +35,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 SAIDA = RAIZ / "docs" / "artigo" / "additional_files"
 
 SINAL = {  # chave interna → (nome em inglês, unidade, cabeçalho do CSV)
-    "snc": ("Level of consciousness (HAVPU)", "level 1–5", "HAVPU"),
+    "snc": ("Level of consciousness (AVPU-H)", "level 1–5", "AVPU_H"),
     "fr": ("Respiratory rate", "breaths/min", "RR_breaths_min"),
     "sato2": ("Peripheral oxygen saturation", "%", "SpO2_pct"),
     "fc": ("Heart rate", "beats/min", "HR_beats_min"),
@@ -112,11 +112,11 @@ def arquivo_3(destino: Path) -> None:
 
     leia = (
         "Additional file 3. Simulated cohort of 300 patients (OPMER version 2.1.1)\n\n"
-        "simulated_cohort_300.csv: 300 fictitious patients, 60 at each HAVPU level. No patient is real.\n"
-        "Columns: patient_id; HAVPU (1 unresponsive, 2 responds to pain, 3 responds to voice, 4 alert,\n"
+        "simulated_cohort_300.csv: 300 fictitious patients, 60 at each AVPU-H level. No patient is real.\n"
+        "Columns: patient_id; AVPU_H (1 unresponsive, 2 responds to pain, 3 responds to voice, 4 alert,\n"
         "5 hyperalert); RR_breaths_min; SpO2_pct; HR_beats_min; SBP_mmHg; DBP_mmHg; T_degC.\n\n"
         "gerar_simulada.py: the generator (Python, fixed seed 2026). Each sign is drawn from a uniform\n"
-        "distribution within the range set for each HAVPU level (FAIXAS in the script); DBP is kept at\n"
+        "distribution within the range set for each AVPU-H level (FAIXAS in the script); DBP is kept at\n"
         "least 20 mmHg below SBP. Running it again produces exactly the same cohort. In the OPMER\n"
         "repository it writes opmer/dados/amostra_simulada_300.csv with the internal column names\n"
         "snc, fr, sato2, fc, pas, pad, tc (same order as above, without patient_id).\n"

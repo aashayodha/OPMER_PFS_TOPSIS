@@ -2,7 +2,7 @@
 
 Reproduz os números da seção Results do manuscrito:
 
-1. posição mediana de cada nível HAVPU, só pelo Csi (ξ) e na fila final;
+1. posição mediana de cada nível AVPU-H, só pelo Csi (ξ) e na fila final;
 2. correlação de Spearman entre o Csi e o NEWS2 de cada paciente;
 3. posição mediana dos pacientes com NEWS2 >= 7;
 4. sensibilidade aos pesos: 1000 sorteios com cada peso multiplicado por um
@@ -16,7 +16,7 @@ Uso (na raiz do repositório, com requirements-dev.txt instalado):
     python -m analises.analise_artigo
 
 Suposições do NEWS2: ar ambiente (escala 1 da SpO2, sem pontos por oxigênio
-suplementar) e níveis HAVPU 1 a 3 contando 3 pontos, como "não alerta".
+suplementar) e níveis AVPU-H 1 a 3 contando 3 pontos, como "não alerta".
 """
 
 from __future__ import annotations
@@ -80,7 +80,7 @@ def main() -> None:
     av = avaliacao_simulada()
     rs = av.resultados
 
-    print("1. Posição mediana por nível HAVPU (só Csi -> fila final)")
+    print("1. Posição mediana por nível AVPU-H (só Csi -> fila final)")
     for n in resumo_por_nivel(av):
         print(f"   nível {n.nivel}: {n.posicao_csi_mediana:6.1f} -> {n.posicao_mediana:6.1f}  "
               f"alarme {n.com_alarme}/{n.total}  Csi mediano {n.csi_mediano:.3f}  faixa {n.melhor}-{n.pior}")
