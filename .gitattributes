@@ -1,0 +1,3 @@
+
+# O ZIP do registro no INPI não entra nos arquivos gerados por git archive
+docs/inpi/*.zip export-ignore

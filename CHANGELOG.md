@@ -5,6 +5,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Adicionado
+- `docs/inpi`: pacote do pedido de registro no INPI da versão 2.2.0 (código-fonte em ZIP, resumos
+  hash SHA-512 e SHA-256, descrição técnica e passo a passo).
+
 ## [2.2.0] — 2026-12-06
 
 ### Adicionado

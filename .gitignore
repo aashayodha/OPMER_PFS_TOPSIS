@@ -24,3 +24,9 @@ tutorial/saida/
 .DS_Store
 .idea/
 .vscode/
+
+# Comprovantes e documentos pessoais do registro no INPI (têm CPF): nunca versionar
+*_730_*.pdf
+*comprovante*
+*Declaracao_de_Veracidade*
+docs/inpi/privado/
