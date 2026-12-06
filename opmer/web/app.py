@@ -396,6 +396,16 @@ def criar_app() -> Flask:
     def rascunho():
         return {"limpar_rascunho": session.pop("limpar_rascunho", None)}
 
+    # Endereços de arquivos estáticos levam a data do arquivo (?v=...), para o navegador
+    # buscar a versão nova depois de cada atualização em vez de usar a cópia guardada
+    @app.url_defaults
+    def _versao_estatica(endpoint, valores):
+        if endpoint == "static" and "filename" in valores and "v" not in valores:
+            try:
+                valores["v"] = int((Path(app.static_folder) / valores["filename"]).stat().st_mtime)
+            except OSError:
+                pass
+
     return app
 
 

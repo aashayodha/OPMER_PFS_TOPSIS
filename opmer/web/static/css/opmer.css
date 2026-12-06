@@ -306,9 +306,11 @@ table.fila tbody tr:first-child { outline: 3px solid var(--primaria); outline-of
 .rodape { margin-top: 3rem; padding: 1.5rem 0; background: var(--superficie); border-top: 1px solid var(--linha); font-size: 0.95rem; }
 .rodape p { margin-bottom: 0.5rem; }
 /* Logotipos sobre placa branca, para continuarem visíveis no modo de alto contraste */
-.logos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; list-style: none; margin: 1rem 0 0.25rem; padding: 0; }
-.logos a { display: inline-block; padding: 0.4rem 0.6rem; background: #ffffff; border: 1px solid var(--linha); border-radius: 4px; line-height: 0; }
-.logos img { height: 64px; width: auto; }
+/* Uma linha, três colunas de mesma largura; em telas estreitas os logotipos encolhem sem quebrar a linha */
+.logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; list-style: none; margin: 1rem 0 0.25rem; padding: 0; max-width: 44rem; }
+.logos li { margin: 0; }
+.logos a { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 5.5rem; padding: 0.5rem; background: #ffffff; border: 1px solid var(--linha); border-radius: 4px; box-sizing: border-box; }
+.logos img { display: block; max-width: 100%; height: auto; max-height: 64px; }
 .nota-logos { font-size: 0.85rem; }
 
 /* Movimento reduzido: não há animações, mas garantimos que nada se mova (WCAG 2.3.3) */
