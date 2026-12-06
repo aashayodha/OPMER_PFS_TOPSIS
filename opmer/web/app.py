@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import hmac
 import io
+import json
 import os
 import secrets
 from datetime import date, datetime
@@ -44,13 +45,14 @@ MENU = (
     ("fila", N_("Fila de prioridade")),
     ("mapa", N_("Mapa de dispersão")),
     ("metodo", N_("Como funciona")),
+    ("tutorial", N_("Tutorial em vídeo")),
     ("autores", N_("Autores")),
     ("acessibilidade", N_("Acessibilidade")),
     ("avaliar", N_("Avaliar a ferramenta")),
 )
 
 # Páginas cujas visualizações entram nas métricas de uso (nada de arquivos estáticos ou do painel).
-PAGINAS_CONTADAS = {"inicio", "pacientes", "fila", "detalhe", "mapa", "metodo", "autores",
+PAGINAS_CONTADAS = {"inicio", "pacientes", "fila", "detalhe", "mapa", "metodo", "tutorial", "autores",
                     "acessibilidade", "avaliar", "privacidade"}
 
 # Etapas da triagem, exibidas como indicador de progresso.
@@ -264,6 +266,15 @@ def criar_app() -> Flask:
     def metodo():
         return render_template("metodo.html", pagina="metodo", pesos=PESOS,
                                referencia_pesos=REFERENCIA_PESOS, doi_pesos=DOI_PESOS)
+
+    @app.get("/tutorial")
+    def tutorial():
+        # O vídeo, as legendas e a transcrição são gerados por tutorial/gerar_video.py
+        pasta = Path(app.static_folder) / "video"
+        transcricao = json.loads((pasta / "transcricao.json").read_text(encoding="utf-8"))
+        tamanho_mb = (pasta / "tutorial_opmer.mp4").stat().st_size / 1_000_000
+        return render_template("tutorial.html", pagina="tutorial", transcricao=transcricao,
+                               minutos=round(transcricao["duracao_s"] / 60), tamanho_mb=tamanho_mb)
 
     @app.get("/autores")
     def autores():

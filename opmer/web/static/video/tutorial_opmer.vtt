@@ -1,0 +1,509 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:08.573
+Olá! Neste vídeo você vai aprender, passo a passo, a usar
+a ferramenta OPMER PFS-TOPSIS.
+
+2
+00:00:08.573 --> 00:00:14.985
+Ela ajuda a organizar a fila do pronto atendimento,
+mostrando quem precisa ser atendido primeiro,
+
+3
+00:00:14.985 --> 00:00:18.939
+a partir dos sinais vitais e do nível de consciência.
+
+4
+00:00:18.939 --> 00:00:23.074
+Vamos usar três pacientes de exemplo: um com sinais
+normais,
+
+5
+00:00:23.074 --> 00:00:27.865
+um com sinais acima do normal e um com sinais abaixo do
+normal.
+
+6
+00:00:27.865 --> 00:00:34.975
+Lembre-se: a ferramenta é um apoio à decisão. Ela não
+substitui o seu julgamento clínico.
+
+7
+00:00:34.975 --> 00:00:41.520
+Esta é a tela inicial. O menu fica sempre no mesmo lugar,
+no alto de todas as páginas.
+
+8
+00:00:41.520 --> 00:00:49.735
+Em Preferências de leitura, você pode aumentar o texto,
+ativar o alto contraste ou deixar o texto mais espaçado.
+
+9
+00:00:49.735 --> 00:00:57.124
+Em Idioma, você escolhe uma das oito línguas da
+ferramenta, entre elas inglês, espanhol, francês,
+
+10
+00:00:57.124 --> 00:00:58.717
+árabe e chinês.
+
+11
+00:00:58.717 --> 00:01:03.847
+A tela inicial resume o uso em três passos: registrar os
+sinais vitais,
+
+12
+00:01:03.847 --> 00:01:08.360
+ver a fila de prioridade e analisar cada paciente.
+
+13
+00:01:08.360 --> 00:01:11.923
+Para começar, clique em Pacientes, no menu.
+
+14
+00:01:11.923 --> 00:01:17.503
+Logo abaixo do menu, um indicador mostra em que etapa da
+triagem você está.
+
+15
+00:01:17.503 --> 00:01:25.210
+Não é preciso digitar o nome do paciente. Cada um recebe
+um código automático, como P1, P2 e P3.
+
+16
+00:01:25.210 --> 00:01:28.551
+Isso protege a identidade da pessoa.
+
+17
+00:01:28.551 --> 00:01:35.721
+O formulário é dividido por partes do corpo: consciência,
+respiração, circulação e temperatura.
+
+18
+00:01:35.721 --> 00:01:46.717
+Em consciência, escolha o nível na escala AVPU-H: de 1,
+inconsciente, até 5, hiperalerta. O normal é o nível 4,
+
+19
+00:01:46.717 --> 00:01:47.860
+alerta.
+
+20
+00:01:47.860 --> 00:01:53.847
+Nos outros campos, digite o valor medido. Abaixo de cada
+nome aparecem a unidade,
+
+21
+00:01:53.847 --> 00:01:56.958
+a faixa normal e os valores aceitos.
+
+22
+00:01:56.958 --> 00:02:04.612
+Nos decimais, você pode usar vírgula ou ponto, por
+exemplo: 36,8 °C.
+
+23
+00:02:04.612 --> 00:02:09.046
+Vamos registrar o primeiro paciente, com sinais normais.
+
+24
+00:02:09.046 --> 00:02:16.090
+Ele está alerta, respira 16 vezes por minuto e tem
+saturação de 97 por cento.
+
+25
+00:02:16.090 --> 00:02:25.190
+A frequência cardíaca é 78, a pressão é 120 por 80 e a
+temperatura é 36,8 °C.
+
+26
+00:02:25.190 --> 00:02:28.826
+Confira os valores e clique em Salvar paciente.
+
+27
+00:02:28.826 --> 00:02:36.263
+Pronto: aparece a mensagem de confirmação, e o paciente P1
+entra na lista de pacientes registrados.
+
+28
+00:02:36.263 --> 00:02:40.414
+A lista fica mais abaixo, na mesma página.
+
+29
+00:02:40.414 --> 00:02:44.185
+Agora, um paciente com sinais acima do normal.
+
+30
+00:02:44.185 --> 00:02:53.923
+Ele está agitado, hiperalerta, nível 5. Respira 28 vezes
+por minuto e a saturação está em 95 por cento.
+
+31
+00:02:53.923 --> 00:03:03.996
+O coração bate 130 vezes por minuto, a pressão está em 180
+por 110 e ele tem febre de 39,5 °C.
+
+32
+00:03:03.996 --> 00:03:08.258
+Salvamos, e ele se torna o paciente P2.
+
+33
+00:03:08.258 --> 00:03:12.003
+O terceiro paciente tem sinais abaixo do normal.
+
+34
+00:03:12.003 --> 00:03:21.126
+Ele só responde à dor, nível 2. Respira apenas 8 vezes por
+minuto e a saturação caiu para 85 por cento.
+
+35
+00:03:21.126 --> 00:03:31.919
+O coração bate 45 vezes por minuto, a pressão está em 80
+por 45 e a temperatura é de 34,5 °C: hipotermia.
+
+36
+00:03:31.919 --> 00:03:38.525
+Salvamos: este é o paciente P3. Agora temos três pacientes
+na lista.
+
+37
+00:03:38.525 --> 00:03:46.288
+E se você digitar algo errado? A ferramenta não salva e
+mostra, no topo, uma caixa com cada problema.
+
+38
+00:03:46.288 --> 00:03:53.078
+Cada item é um link que leva direto ao campo. O campo com
+erro fica marcado e explica o que corrigir.
+
+39
+00:03:53.078 --> 00:03:56.382
+E o que você já tinha digitado não se perde.
+
+40
+00:03:56.382 --> 00:04:03.440
+Para corrigir um paciente já salvo, use o link Corrigir,
+na lista. Para apagar, use Excluir.
+
+41
+00:04:03.440 --> 00:04:09.856
+Antes de excluir, a ferramenta sempre pede confirmação, em
+uma página própria.
+
+42
+00:04:09.856 --> 00:04:14.742
+Agora vem a parte mais importante: clique em Fila de
+prioridade.
+
+43
+00:04:14.742 --> 00:04:21.055
+A primeira frase já diz quem atender primeiro. Neste
+exemplo, o paciente P2.
+
+44
+00:04:21.055 --> 00:04:27.950
+A tabela mostra a ordem de atendimento. A posição 1 é a
+mais urgente e aparece com um contorno.
+
+45
+00:04:27.950 --> 00:04:34.261
+A coluna Estado geral mostra o quanto os sinais vitais
+estão perto do normal. Vai de zero a um:
+
+46
+00:04:34.261 --> 00:04:38.165
+perto de um é normal, perto de zero é muito crítico.
+
+47
+00:04:38.165 --> 00:04:44.211
+Risco de piora mostra a tendência de o quadro se agravar.
+Quanto maior o número, pior.
+
+48
+00:04:44.211 --> 00:04:49.643
+Incerteza mostra o quanto os sinais estão alterados sem
+chegar ao extremo, ou seja,
+
+49
+00:04:49.643 --> 00:04:52.384
+o quanto o quadro ainda pode mudar.
+
+50
+00:04:52.384 --> 00:04:59.551
+A última coluna, o Csi, resume tudo em um número de zero a
+um. Quanto menor o Csi,
+
+51
+00:04:59.551 --> 00:05:07.356
+mais perto da pior situação do grupo, e mais cedo o
+paciente deve ser atendido.
+
+52
+00:05:07.356 --> 00:05:12.073
+Acima da tabela, um aviso em destaque mostra os sinais de
+alarme:
+
+53
+00:05:12.073 --> 00:05:16.514
+valores que recebem a pontuação máxima no escore NEWS2.
+
+54
+00:05:16.514 --> 00:05:23.716
+A coluna Sinal de alarme diz o que está fora do limite. O
+P2 está com a respiração muito rápida.
+
+55
+00:05:23.716 --> 00:05:26.566
+O P3 tem cinco sinais de alarme.
+
+56
+00:05:26.566 --> 00:05:35.809
+Por que isso importa? Veja este outro grupo. O novo P2 só
+tem uma alteração: a saturação está em 91 por cento.
+
+57
+00:05:35.809 --> 00:05:45.226
+Pelo cálculo, os outros sinais normais diluem essa
+alteração, e ele ficaria em último, com Csi de 1,00.
+
+58
+00:05:45.226 --> 00:05:48.510
+Veja a coluna Posição pelo Csi.
+
+59
+00:05:48.510 --> 00:05:58.391
+O sinal de alarme leva esse paciente para o início da
+fila, mesmo com o Csi maior. Entre pacientes com alarme,
+
+60
+00:05:58.391 --> 00:06:01.087
+vale a ordem do Csi.
+
+61
+00:06:01.087 --> 00:06:08.826
+O paciente P2, com sinais acima do normal, ficou em
+primeiro: tem sinal de alarme,
+
+62
+00:06:08.826 --> 00:06:13.146
+Csi de 0,15 e estado geral muito crítico.
+
+63
+00:06:13.146 --> 00:06:22.869
+O P3, com sinais abaixo do normal, ficou em segundo, com
+Csi de 0,20. Também tem sinais de alarme,
+
+64
+00:06:22.869 --> 00:06:29.569
+está muito crítico e tem o maior risco de piora do grupo:
+0,57.
+
+65
+00:06:29.569 --> 00:06:37.670
+Quando dois pacientes estão muito críticos e com Csi tão
+próximos, os dois precisam de atendimento rápido.
+
+66
+00:06:37.670 --> 00:06:44.004
+Use a fila como apoio e decida, com o seu olhar clínico,
+quem entra primeiro.
+
+67
+00:06:44.004 --> 00:06:50.160
+O P1, com sinais normais e sem alarme, ficou em terceiro,
+com Csi igual a um.
+
+68
+00:06:50.160 --> 00:06:56.895
+Ele é a melhor situação do grupo e pode aguardar, sempre
+com reavaliação.
+
+69
+00:06:56.895 --> 00:07:04.882
+Para entender um resultado, clique no código do paciente.
+Vamos abrir o P3, com sinais abaixo do normal.
+
+70
+00:07:04.882 --> 00:07:13.353
+O resumo explica o resultado em palavras: estado geral
+muito crítico, risco moderado de piora e pouca incerteza.
+
+71
+00:07:13.353 --> 00:07:19.942
+Na tabela, cada sinal vital aparece com o valor medido, a
+faixa normal e três números.
+
+72
+00:07:19.942 --> 00:07:26.430
+O primeiro diz o quanto aquele sinal está normal. O
+segundo, o quanto está crítico. O terceiro,
+
+73
+00:07:26.430 --> 00:07:30.294
+o quanto está alterado, mas sem chegar ao extremo.
+
+74
+00:07:30.294 --> 00:07:36.466
+No P3, a consciência que só responde à dor recebeu o grau
+crítico máximo, igual a um.
+
+75
+00:07:36.466 --> 00:07:40.692
+A respiração lenta também puxou para o lado crítico.
+
+76
+00:07:40.692 --> 00:07:48.903
+Já a saturação de 85 por cento, a frequência cardíaca e a
+pressão baixas aparecem com o terceiro número alto:
+
+77
+00:07:48.903 --> 00:07:52.290
+estão alteradas, e o quadro pode mudar.
+
+78
+00:07:52.290 --> 00:07:58.215
+No fim da página, você pode ir para o paciente anterior ou
+o próximo da fila.
+
+79
+00:07:58.215 --> 00:08:01.847
+Agora o P2, com sinais acima do normal.
+
+80
+00:08:01.847 --> 00:08:09.426
+A pressão de 180 por 110 teve grau crítico alto, perto de
+0,88.
+
+81
+00:08:09.426 --> 00:08:14.509
+A respiração de 28 por minuto também pesou para o lado
+crítico.
+
+82
+00:08:14.509 --> 00:08:21.662
+Já a agitação, a frequência cardíaca alta e a febre
+aparecem com incerteza alta: estão alteradas,
+
+83
+00:08:21.662 --> 00:08:24.250
+e o quadro pode mudar rápido.
+
+84
+00:08:24.250 --> 00:08:31.354
+Por isso o resumo diz: estado geral muito crítico, risco
+moderado e incerteza moderada.
+
+85
+00:08:31.354 --> 00:08:33.915
+E o P1, com sinais normais.
+
+86
+00:08:33.915 --> 00:08:40.814
+Consciência, respiração, frequência cardíaca e temperatura
+têm o primeiro número alto, perto de um:
+
+87
+00:08:40.814 --> 00:08:42.867
+estão dentro do normal.
+
+88
+00:08:42.867 --> 00:08:49.199
+O resultado geral é estado normal, risco muito baixo e
+muito pouca incerteza.
+
+89
+00:08:49.199 --> 00:08:53.643
+Um ponto importante: a fila compara os pacientes entre si.
+
+90
+00:08:53.643 --> 00:09:00.572
+Sempre que você registra, corrige ou exclui um paciente, a
+fila inteira é recalculada na hora.
+
+91
+00:09:00.572 --> 00:09:05.622
+Por isso, um paciente pode mudar de posição quando chega
+alguém mais grave.
+
+92
+00:09:05.622 --> 00:09:09.977
+Atualize os sinais vitais sempre que reavaliar o paciente.
+
+93
+00:09:09.977 --> 00:09:16.420
+Com um paciente só, não há com quem comparar: a ferramenta
+pede pelo menos dois.
+
+94
+00:09:16.420 --> 00:09:21.175
+No menu, Mapa de dispersão mostra os pacientes em um
+gráfico.
+
+95
+00:09:21.175 --> 00:09:25.935
+Quanto mais à direita e mais para baixo, mais perto da
+pior situação.
+
+96
+00:09:25.935 --> 00:09:30.455
+Cada ponto mostra o código do paciente e a posição na
+fila.
+
+97
+00:09:30.455 --> 00:09:37.997
+Logo abaixo do gráfico, uma tabela traz os mesmos números,
+para quem prefere ler ou usa leitor de tela.
+
+98
+00:09:37.997 --> 00:09:44.844
+Na mesma página, um exemplo com 300 pacientes simulados,
+60 em cada nível de consciência,
+
+99
+00:09:44.844 --> 00:09:51.064
+mostra como o método se comporta com muitos pacientes.
+Nenhum deles é real.
+
+100
+00:09:51.064 --> 00:09:57.491
+Na fila, o botão Baixar a fila em CSV gera uma planilha
+para registro ou auditoria.
+
+101
+00:09:57.491 --> 00:10:03.667
+Se algum valor passar do limite do modelo, como uma
+pressão sistólica acima de 250,
+
+102
+00:10:03.667 --> 00:10:08.135
+a ferramenta avisa e usa o valor do limite no cálculo.
+
+103
+00:10:08.135 --> 00:10:15.607
+A página Como funciona explica o método, os pesos de cada
+sinal e as referências científicas.
+
+104
+00:10:15.607 --> 00:10:18.439
+Recapitulando: registre os sinais vitais,
+
+105
+00:10:18.439 --> 00:10:24.139
+confira a fila de prioridade e abra cada paciente para
+entender o resultado.
+
+106
+00:10:24.139 --> 00:10:31.836
+Sinal de alarme vem primeiro; depois, Csi menor quer dizer
+atendimento mais urgente.
+
+107
+00:10:31.836 --> 00:10:36.409
+Csi parecidos pedem o seu julgamento clínico.
+
+108
+00:10:36.409 --> 00:10:44.182
+A ferramenta organiza a informação, mas a decisão final é
+sempre da equipe de saúde. Bom trabalho!
+

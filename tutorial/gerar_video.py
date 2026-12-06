@@ -6,7 +6,11 @@ Uso (na raiz do projeto, macOS com Google Chrome):
 Saídas em tutorial/saida/:
     tutorial_opmer.mp4   vídeo 1920×1080 com narração e legendas embutidas
     tutorial_opmer.srt   legendas separadas (para ativar/desativar no player)
+    tutorial_opmer.vtt   as mesmas legendas em WebVTT (formato dos navegadores)
     transcricao.md       texto completo da narração
+
+E, para a página "Tutorial em vídeo" do aplicativo, em opmer/web/static/video/:
+    tutorial_opmer.mp4, tutorial_opmer.vtt, capa.jpg e transcricao.json
 
 Acessibilidade do vídeo (WCAG 1.2.2, 1.2.3; COGA):
     - legendas sincronizadas frase a frase, em faixa de alto contraste;
@@ -19,6 +23,7 @@ Acessibilidade do vídeo (WCAG 1.2.2, 1.2.3; COGA):
 from __future__ import annotations
 
 import hashlib
+import json
 import shutil
 import subprocess
 import textwrap
@@ -34,6 +39,7 @@ from .roteiro import CENAS, PRONUNCIA, TEXTO_CAPA, TEXTO_RESUMO
 
 RAIZ = Path(__file__).resolve().parent
 SAIDA = RAIZ / "saida"
+ESTATICO = RAIZ.parent / "opmer" / "web" / "static" / "video"
 TRABALHO = Path("/private/tmp/claude-501/s/079341855288/scratchpad/video")
 
 VOZ, VELOCIDADE = "Luciana", 158   # palavras por minuto (um pouco mais lento que o padrão)
@@ -263,6 +269,20 @@ def main():
         for cena in CENAS:
             f.write(f"## {cena['titulo']}\n\n")
             f.write(" ".join(fala[0] for fala in cena["falas"]) + "\n\n")
+    with open(SAIDA / "tutorial_opmer.vtt", "w", encoding="utf-8") as f:
+        f.write("WEBVTT\n\n")
+        for i, (ini, fim, _, texto) in enumerate(segmentos, 1):
+            linhas = "\n".join(textwrap.wrap(texto, 58))
+            f.write(f"{i}\n{tempo_srt(ini).replace(',', '.')} --> {tempo_srt(fim).replace(',', '.')}\n{linhas}\n\n")
+
+    # 6) cópia para a página do aplicativo
+    ESTATICO.mkdir(parents=True, exist_ok=True)
+    for nome in ("tutorial_opmer.mp4", "tutorial_opmer.vtt"):
+        shutil.copyfile(SAIDA / nome, ESTATICO / nome)
+    quadro_capa(CENAS[0]["titulo"]).resize((960, 540), Image.LANCZOS).save(ESTATICO / "capa.jpg", quality=85)
+    transcricao = {"duracao_s": round(t), "cenas": [
+        {"titulo": c["titulo"], "texto": " ".join(fala[0] for fala in c["falas"])} for c in CENAS]}
+    (ESTATICO / "transcricao.json").write_text(json.dumps(transcricao, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Pronto: {final} ({t / 60:.1f} min)")
 
 

@@ -1,0 +1,69 @@
+{
+ "duracao_s": 644,
+ "cenas": [
+  {
+   "titulo": "Tutorial: triagem no pronto-atendimento com OPMER PFS-TOPSIS",
+   "texto": "Olá! Neste vídeo você vai aprender, passo a passo, a usar a ferramenta OPMER PFS-TOPSIS. Ela ajuda a organizar a fila do pronto atendimento, mostrando quem precisa ser atendido primeiro, a partir dos sinais vitais e do nível de consciência. Vamos usar três pacientes de exemplo: um com sinais normais, um com sinais acima do normal e um com sinais abaixo do normal. Lembre-se: a ferramenta é um apoio à decisão. Ela não substitui o seu julgamento clínico."
+  },
+  {
+   "titulo": "Passo 1 · Conhecer a tela",
+   "texto": "Esta é a tela inicial. O menu fica sempre no mesmo lugar, no alto de todas as páginas. Em Preferências de leitura, você pode aumentar o texto, ativar o alto contraste ou deixar o texto mais espaçado. Em Idioma, você escolhe uma das oito línguas da ferramenta, entre elas inglês, espanhol, francês, árabe e chinês. A tela inicial resume o uso em três passos: registrar os sinais vitais, ver a fila de prioridade e analisar cada paciente."
+  },
+  {
+   "titulo": "Passo 2 · O formulário de sinais vitais",
+   "texto": "Para começar, clique em Pacientes, no menu. Logo abaixo do menu, um indicador mostra em que etapa da triagem você está. Não é preciso digitar o nome do paciente. Cada um recebe um código automático, como P1, P2 e P3. Isso protege a identidade da pessoa. O formulário é dividido por partes do corpo: consciência, respiração, circulação e temperatura. Em consciência, escolha o nível na escala AVPU-H: de 1, inconsciente, até 5, hiperalerta. O normal é o nível 4, alerta. Nos outros campos, digite o valor medido. Abaixo de cada nome aparecem a unidade, a faixa normal e os valores aceitos. Nos decimais, você pode usar vírgula ou ponto, por exemplo: 36,8 °C."
+  },
+  {
+   "titulo": "Passo 3 · Paciente com sinais normais",
+   "texto": "Vamos registrar o primeiro paciente, com sinais normais. Ele está alerta, respira 16 vezes por minuto e tem saturação de 97 por cento. A frequência cardíaca é 78, a pressão é 120 por 80 e a temperatura é 36,8 °C. Confira os valores e clique em Salvar paciente. Pronto: aparece a mensagem de confirmação, e o paciente P1 entra na lista de pacientes registrados. A lista fica mais abaixo, na mesma página."
+  },
+  {
+   "titulo": "Passo 4 · Paciente com sinais acima do normal",
+   "texto": "Agora, um paciente com sinais acima do normal. Ele está agitado, hiperalerta, nível 5. Respira 28 vezes por minuto e a saturação está em 95 por cento. O coração bate 130 vezes por minuto, a pressão está em 180 por 110 e ele tem febre de 39,5 °C. Salvamos, e ele se torna o paciente P2."
+  },
+  {
+   "titulo": "Passo 5 · Paciente com sinais abaixo do normal",
+   "texto": "O terceiro paciente tem sinais abaixo do normal. Ele só responde à dor, nível 2. Respira apenas 8 vezes por minuto e a saturação caiu para 85 por cento. O coração bate 45 vezes por minuto, a pressão está em 80 por 45 e a temperatura é de 34,5 °C: hipotermia. Salvamos: este é o paciente P3. Agora temos três pacientes na lista."
+  },
+  {
+   "titulo": "Passo 6 · Erros de digitação, correção e exclusão",
+   "texto": "E se você digitar algo errado? A ferramenta não salva e mostra, no topo, uma caixa com cada problema. Cada item é um link que leva direto ao campo. O campo com erro fica marcado e explica o que corrigir. E o que você já tinha digitado não se perde. Para corrigir um paciente já salvo, use o link Corrigir, na lista. Para apagar, use Excluir. Antes de excluir, a ferramenta sempre pede confirmação, em uma página própria."
+  },
+  {
+   "titulo": "Passo 7 · A fila de prioridade",
+   "texto": "Agora vem a parte mais importante: clique em Fila de prioridade. A primeira frase já diz quem atender primeiro. Neste exemplo, o paciente P2. A tabela mostra a ordem de atendimento. A posição 1 é a mais urgente e aparece com um contorno. A coluna Estado geral mostra o quanto os sinais vitais estão perto do normal. Vai de zero a um: perto de um é normal, perto de zero é muito crítico. Risco de piora mostra a tendência de o quadro se agravar. Quanto maior o número, pior. Incerteza mostra o quanto os sinais estão alterados sem chegar ao extremo, ou seja, o quanto o quadro ainda pode mudar. A última coluna, o Csi, resume tudo em um número de zero a um. Quanto menor o Csi, mais perto da pior situação do grupo, e mais cedo o paciente deve ser atendido."
+  },
+  {
+   "titulo": "Passo 8 · Sinais de alarme",
+   "texto": "Acima da tabela, um aviso em destaque mostra os sinais de alarme: valores que recebem a pontuação máxima no escore NEWS2. A coluna Sinal de alarme diz o que está fora do limite. O P2 está com a respiração muito rápida. O P3 tem cinco sinais de alarme. Por que isso importa? Veja este outro grupo. O novo P2 só tem uma alteração: a saturação está em 91 por cento. Pelo cálculo, os outros sinais normais diluem essa alteração, e ele ficaria em último, com Csi de 1,00. Veja a coluna Posição pelo Csi. O sinal de alarme leva esse paciente para o início da fila, mesmo com o Csi maior. Entre pacientes com alarme, vale a ordem do Csi."
+  },
+  {
+   "titulo": "Passo 9 · Como interpretar os três pacientes",
+   "texto": "O paciente P2, com sinais acima do normal, ficou em primeiro: tem sinal de alarme, Csi de 0,15 e estado geral muito crítico. O P3, com sinais abaixo do normal, ficou em segundo, com Csi de 0,20. Também tem sinais de alarme, está muito crítico e tem o maior risco de piora do grupo: 0,57. Quando dois pacientes estão muito críticos e com Csi tão próximos, os dois precisam de atendimento rápido. Use a fila como apoio e decida, com o seu olhar clínico, quem entra primeiro. O P1, com sinais normais e sem alarme, ficou em terceiro, com Csi igual a um. Ele é a melhor situação do grupo e pode aguardar, sempre com reavaliação."
+  },
+  {
+   "titulo": "Passo 10 · Analisar um paciente: sinais abaixo do normal",
+   "texto": "Para entender um resultado, clique no código do paciente. Vamos abrir o P3, com sinais abaixo do normal. O resumo explica o resultado em palavras: estado geral muito crítico, risco moderado de piora e pouca incerteza. Na tabela, cada sinal vital aparece com o valor medido, a faixa normal e três números. O primeiro diz o quanto aquele sinal está normal. O segundo, o quanto está crítico. O terceiro, o quanto está alterado, mas sem chegar ao extremo. No P3, a consciência que só responde à dor recebeu o grau crítico máximo, igual a um. A respiração lenta também puxou para o lado crítico. Já a saturação de 85 por cento, a frequência cardíaca e a pressão baixas aparecem com o terceiro número alto: estão alteradas, e o quadro pode mudar. No fim da página, você pode ir para o paciente anterior ou o próximo da fila."
+  },
+  {
+   "titulo": "Passo 11 · Analisar um paciente: sinais acima do normal",
+   "texto": "Agora o P2, com sinais acima do normal. A pressão de 180 por 110 teve grau crítico alto, perto de 0,88. A respiração de 28 por minuto também pesou para o lado crítico. Já a agitação, a frequência cardíaca alta e a febre aparecem com incerteza alta: estão alteradas, e o quadro pode mudar rápido. Por isso o resumo diz: estado geral muito crítico, risco moderado e incerteza moderada."
+  },
+  {
+   "titulo": "Passo 12 · Analisar um paciente: sinais normais",
+   "texto": "E o P1, com sinais normais. Consciência, respiração, frequência cardíaca e temperatura têm o primeiro número alto, perto de um: estão dentro do normal. O resultado geral é estado normal, risco muito baixo e muito pouca incerteza."
+  },
+  {
+   "titulo": "Passo 13 · A fila muda quando o grupo muda",
+   "texto": "Um ponto importante: a fila compara os pacientes entre si. Sempre que você registra, corrige ou exclui um paciente, a fila inteira é recalculada na hora. Por isso, um paciente pode mudar de posição quando chega alguém mais grave. Atualize os sinais vitais sempre que reavaliar o paciente. Com um paciente só, não há com quem comparar: a ferramenta pede pelo menos dois."
+  },
+  {
+   "titulo": "Passo 14 · Mapa, planilha e outros recursos",
+   "texto": "No menu, Mapa de dispersão mostra os pacientes em um gráfico. Quanto mais à direita e mais para baixo, mais perto da pior situação. Cada ponto mostra o código do paciente e a posição na fila. Logo abaixo do gráfico, uma tabela traz os mesmos números, para quem prefere ler ou usa leitor de tela. Na mesma página, um exemplo com 300 pacientes simulados, 60 em cada nível de consciência, mostra como o método se comporta com muitos pacientes. Nenhum deles é real. Na fila, o botão Baixar a fila em CSV gera uma planilha para registro ou auditoria. Se algum valor passar do limite do modelo, como uma pressão sistólica acima de 250, a ferramenta avisa e usa o valor do limite no cálculo. A página Como funciona explica o método, os pesos de cada sinal e as referências científicas."
+  },
+  {
+   "titulo": "Resumo",
+   "texto": "Recapitulando: registre os sinais vitais, confira a fila de prioridade e abra cada paciente para entender o resultado. Sinal de alarme vem primeiro; depois, Csi menor quer dizer atendimento mais urgente. Csi parecidos pedem o seu julgamento clínico. A ferramenta organiza a informação, mas a decisão final é sempre da equipe de saúde. Bom trabalho!"
+  }
+ ]
+}

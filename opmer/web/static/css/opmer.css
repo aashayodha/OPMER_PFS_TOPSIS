@@ -252,6 +252,9 @@ table.fila tbody tr:first-child { outline: 3px solid var(--primaria); outline-of
 .paginacao ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 
 .figura { margin: 0 0 1.5rem; max-width: 52rem; }
+/* Tutorial em vídeo: ocupa a largura disponível, sem passar de 960 px */
+.video video { display: block; width: 100%; max-width: 60rem; height: auto; background: #000; }
+.transcricao h3 { margin-top: 1.5rem; }
 .figura figcaption { color: var(--texto-suave); font-size: 0.95rem; margin-top: 0.5rem; }
 .grafico { width: 100%; height: auto; background: var(--fundo); border: 1px solid var(--linha); }
 .grafico .grade { stroke: var(--linha); stroke-width: 1; }

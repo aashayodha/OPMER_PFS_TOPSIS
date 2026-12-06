@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}{{ _('Tutorial em vídeo') }}{% endblock %}
+{% block conteudo %}
+<h1>{{ _('Tutorial em vídeo') }}</h1>
+<p class="lead">{{ _('Em cerca de {min} minutos, o vídeo mostra como registrar os pacientes, ler a fila de prioridade, entender os sinais de alarme e analisar cada paciente.', min=minutos) }}</p>
+
+{% if idioma_atual().codigo != PADRAO %}
+<p class="aviso aviso--info">{{ _('O vídeo é narrado em português do Brasil, com legendas em português. A transcrição abaixo também está em português.') }}</p>
+{% endif %}
+
+<figure class="figura video">
+  <video controls preload="metadata" width="960" height="540"
+         poster="{{ url_for('static', filename='video/capa.jpg') }}" aria-describedby="video-nota">
+    <source src="{{ url_for('static', filename='video/tutorial_opmer.mp4') }}" type="video/mp4">
+    <track kind="captions" src="{{ url_for('static', filename='video/tutorial_opmer.vtt') }}" srclang="pt-BR" label="Português">
+    <p>{{ _('Seu navegador não reproduz vídeos aqui. <a href="{url}">Baixe o vídeo</a> ou leia a transcrição abaixo.', url=url_for('static', filename='video/tutorial_opmer.mp4')) }}</p>
+  </video>
+  <figcaption id="video-nota">{{ _('Narração e legendas em português do Brasil. As legendas já aparecem na imagem; o vídeo só começa quando você aperta o botão de reproduzir.') }}</figcaption>
+</figure>
+
+<ul>
+  <li><a href="{{ url_for('static', filename='video/tutorial_opmer.mp4') }}" download>{{ _('Baixar o vídeo (MP4, {mb} MB)', mb=tamanho_mb|br(1)) }}</a></li>
+  <li><a href="#transcricao">{{ _('Ler a transcrição completa') }}</a></li>
+</ul>
+
+<p class="aviso">{{ _('<strong>Ferramenta didática, para ensino e pesquisa.</strong> Os pacientes do vídeo são fictícios. A ferramenta não substitui o julgamento clínico.') }}</p>
+
+<section id="transcricao" class="transcricao" aria-labelledby="t-transcricao">
+  <h2 id="t-transcricao">{{ _('Transcrição') }}</h2>
+  <div lang="pt-BR">
+    {% for cena in transcricao.cenas %}
+    <h3>{{ cena.titulo }}</h3>
+    <p>{{ cena.texto }}</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

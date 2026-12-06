@@ -14,7 +14,7 @@ NORMAL = {"snc": "4", "fr": "16", "sato2": "96", "fc": "80", "pas": "120", "pad"
 GRAVE = {"snc": "2", "fr": "4", "sato2": "77", "fc": "38", "pas": "100", "pad": "55", "tc": "35"}
 MEDIO = {"snc": "3", "fr": "25", "sato2": "92", "fc": "117", "pas": "176", "pad": "107", "tc": "39"}
 
-PAGINAS = ["/", "/pacientes", "/fila", "/mapa", "/como-funciona", "/autores", "/acessibilidade",
+PAGINAS = ["/", "/pacientes", "/fila", "/mapa", "/como-funciona", "/tutorial", "/autores", "/acessibilidade",
            "/avaliar", "/privacidade"]
 
 

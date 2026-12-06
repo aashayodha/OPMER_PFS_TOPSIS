@@ -6,6 +6,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ## [Não lançado]
 
 ### Adicionado
+- Página **Tutorial em vídeo** (menu e página inicial): vídeo narrado de cerca de 11 minutos, com
+  legendas, capa, transcrição completa e link para baixar. O vídeo é servido pelo próprio
+  aplicativo, sem serviços de terceiros. `tutorial/gerar_video.py` passa a gerar também as
+  legendas WebVTT, a capa e a transcrição e a copiá-las para `opmer/web/static/video`.
+- Tutorial em vídeo atualizado: sinais de alarme (com exemplo de alarme que muda a ordem da fila),
+  troca de idioma e exemplo com 300 pacientes simulados.
 - `docs/inpi`: pacote do pedido de registro no INPI da versão 2.2.0 (código-fonte em ZIP, resumos
   hash SHA-512 e SHA-256, descrição técnica e passo a passo).
 
