@@ -1,6 +1,6 @@
 [project]
 name = "opmer-pfs-topsis"
-version = "2.1.1"
+version = "2.2.0"
 description = "SaMD didático de triagem no pronto-atendimento por sinais vitais e nível de consciência, pelo método híbrido PFS-TOPSIS."
 readme = "README.md"
 license = { file = "LICENSE" }

@@ -109,7 +109,7 @@ de acessibilidade. Os autores revisaram o código, os textos e os resultados.
 ## Como citar
 
 > Silva, A. S. da, Santos, M. dos, & Gomes, C. F. S. (2026). *OPMER PFS-TOPSIS: triagem no
-> pronto-atendimento por sinais vitais e nível de consciência* (versão 2.1.1) [software].
+> pronto-atendimento por sinais vitais e nível de consciência* (versão 2.2.0) [software].
 > https://github.com/aashayodha/OPMER_PFS_TOPSIS
 
 Os metadados de citação estão em [`CITATION.cff`](CITATION.cff) (o GitHub mostra o botão

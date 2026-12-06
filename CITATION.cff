@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Se usar este software, cite-o como abaixo."
 title: "OPMER PFS-TOPSIS: triagem no pronto-atendimento por sinais vitais e nível de consciência"
 type: software
-version: 2.1.1
-date-released: 2026-12-03
+version: 2.2.0
+date-released: 2026-12-06
 license: MIT
 authors:
   - family-names: Silva
@@ -11,6 +11,7 @@ authors:
     affiliation: "Universidade Federal Fluminense (UFF); Prevent Senior"
   - family-names: Santos
     given-names: Marcos dos
+    affiliation: "Universidade Federal Fluminense (UFF)"
   - family-names: Gomes
     given-names: Carlos Francisco Simões
     affiliation: "Universidade Federal Fluminense (UFF)"
