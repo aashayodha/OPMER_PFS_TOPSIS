@@ -13,11 +13,18 @@ Pacientes de demonstração (valores reais calculados pelo núcleo):
   P2 acima do normal SNC 5, FR 28, SatO2 95, FC 130, PA 180/110, TC 39,5
   P3 abaixo do normal SNC 2, FR 8,  SatO2 85, FC 45,  PA 80/45,   TC 34,5
 Resultado: 1º P2 (Csi 0,15), 2º P3 (Csi 0,20), 3º P1 (Csi 1,00).
+P2 e P3 têm sinais de alarme (NEWS2); a ordem entre eles segue o Csi.
+
+Grupo ALARME (só para a cena dos sinais de alarme):
+  P1 normal; P2 só com SatO2 91 % (sinal de alarme); P3 moderadamente alterado, sem alarme.
+Pelo Csi, P2 ficaria em 3º (Csi 1,00); o sinal de alarme o leva ao 1º lugar.
 """
 
 P1 = dict(snc=4, fr=16, sato2=97, fc=78, pas=120, pad=80, tc="36,8")
 P2 = dict(snc=5, fr=28, sato2=95, fc=130, pas=180, pad=110, tc="39,5")
 P3 = dict(snc=2, fr=8, sato2=85, fc=45, pas=80, pad=45, tc="34,5")
+SAT91 = dict(snc=4, fr=16, sato2=91, fc=80, pas=122, pad=78, tc="36,9")
+MODERADO = dict(snc=4, fr=22, sato2=94, fc=118, pas=104, pad=66, tc="38,6")
 ERRO = dict(snc=4, fr="16a", sato2=130, fc=78, pas=120, pad=80, tc="")
 
 # Ajustes de pronúncia (só para a voz Luciana).
@@ -35,6 +42,9 @@ PRONUNCIA = {
     "0,20": "zero vírgula vinte",
     "0,57": "zero vírgula cinquenta e sete",
     "0,88": "zero vírgula oitenta e oito",
+    "1,00": "um",
+    "NEWS2": "níus dois",
+    "91 por cento": "noventa e um por cento",
     "120 por 80": "cento e vinte por oitenta",
     "180 por 110": "cento e oitenta por cento e dez",
     "80 por 45": "oitenta por quarenta e cinco",
@@ -46,6 +56,7 @@ PRONUNCIA = {
 VAZIO = []
 UM = [P1]
 TRES = [P1, P2, P3]
+ALARME = [P1, SAT91, MODERADO]
 
 
 def tela(url, pacientes=TRES, **extra):
@@ -72,7 +83,9 @@ CENAS = [
             ("Esta é a tela inicial. O menu fica sempre no mesmo lugar, no alto de todas as páginas.",
              tela("/", VAZIO), ".topo, .menu, main h1", ".menu ul"),
             ("Em Preferências de leitura, você pode aumentar o texto, ativar o alto contraste ou deixar o texto mais espaçado.",
-             tela("/", VAZIO, prefs=True), ".topo, .menu", ".prefs"),
+             tela("/", VAZIO, prefs=True), ".topo, .menu", "#preferencias"),
+            ("Em Idioma, você escolhe uma das oito línguas da ferramenta, entre elas inglês, espanhol, francês, árabe e chinês.",
+             tela("/", VAZIO, idiomas=True), ".topo, .menu", None),
             ("A tela inicial resume o uso em três passos: registrar os sinais vitais, ver a fila de prioridade e analisar cada paciente.",
              tela("/", VAZIO), ".passos", ".passos"),
         ],
@@ -164,30 +177,45 @@ CENAS = [
             ("A tabela mostra a ordem de atendimento. A posição 1 é a mais urgente e aparece com um contorno.",
              tela("/fila", TRES), ".lead, table.fila", "table.fila tbody tr:first-child"),
             ("A coluna Estado geral mostra o quanto os sinais vitais estão perto do normal. Vai de zero a um: perto de um é normal, perto de zero é muito crítico.",
-             tela("/fila", TRES), "table.fila", "table.fila thead th:nth-child(3)"),
-            ("Risco de piora mostra a tendência de o quadro se agravar. Quanto maior o número, pior.",
              tela("/fila", TRES), "table.fila", "table.fila thead th:nth-child(4)"),
-            ("Incerteza mostra o quanto os sinais estão alterados sem chegar ao extremo, ou seja, o quanto o quadro ainda pode mudar.",
+            ("Risco de piora mostra a tendência de o quadro se agravar. Quanto maior o número, pior.",
              tela("/fila", TRES), "table.fila", "table.fila thead th:nth-child(5)"),
-            ("A última coluna, o Csi, resume tudo em um número de zero a um. Quanto menor o Csi, mais perto da pior situação do grupo, e mais cedo o paciente deve ser atendido.",
+            ("Incerteza mostra o quanto os sinais estão alterados sem chegar ao extremo, ou seja, o quanto o quadro ainda pode mudar.",
              tela("/fila", TRES), "table.fila", "table.fila thead th:nth-child(6)"),
+            ("A última coluna, o Csi, resume tudo em um número de zero a um. Quanto menor o Csi, mais perto da pior situação do grupo, e mais cedo o paciente deve ser atendido.",
+             tela("/fila", TRES), "table.fila", "table.fila thead th:nth-child(7)"),
         ],
     },
     {
-        "titulo": "Passo 8 · Como interpretar os três pacientes",
+        "titulo": "Passo 8 · Sinais de alarme",
         "falas": [
-            ("O paciente P2, com sinais acima do normal, ficou em primeiro, com Csi de 0,15 e estado geral muito crítico.",
+            ("Acima da tabela, um aviso em destaque mostra os sinais de alarme: valores que recebem a pontuação máxima no escore NEWS2.",
+             tela("/fila", TRES), ".lead, .aviso--alarme", ".aviso--alarme"),
+            ("A coluna Sinal de alarme diz o que está fora do limite. O P2 está com a respiração muito rápida. O P3 tem cinco sinais de alarme.",
+             tela("/fila", TRES), "table.fila", "table.fila tbody tr > :nth-child(3)"),
+            ("Por que isso importa? Veja este outro grupo. O novo P2 só tem uma alteração: a saturação está em 91 por cento.",
+             tela("/fila", ALARME), ".lead, table.fila", "table.fila tbody tr:nth-child(1)"),
+            ("Pelo cálculo, os outros sinais normais diluem essa alteração, e ele ficaria em último, com Csi de 1,00. Veja a coluna Posição pelo Csi.",
+             tela("/fila", ALARME), "table.fila", "table.fila tbody tr:nth-child(1) > :nth-child(8)"),
+            ("O sinal de alarme leva esse paciente para o início da fila, mesmo com o Csi maior. Entre pacientes com alarme, vale a ordem do Csi.",
+             tela("/fila", ALARME), ".aviso--alarme, table.fila", "table.fila tbody tr:nth-child(1) > :nth-child(1)"),
+        ],
+    },
+    {
+        "titulo": "Passo 9 · Como interpretar os três pacientes",
+        "falas": [
+            ("O paciente P2, com sinais acima do normal, ficou em primeiro: tem sinal de alarme, Csi de 0,15 e estado geral muito crítico.",
              tela("/fila", TRES), "table.fila", "table.fila tbody tr:nth-child(1)"),
-            ("O P3, com sinais abaixo do normal, ficou em segundo, com Csi de 0,20. Também está muito crítico, e tem o maior risco de piora do grupo: 0,57.",
+            ("O P3, com sinais abaixo do normal, ficou em segundo, com Csi de 0,20. Também tem sinais de alarme, está muito crítico e tem o maior risco de piora do grupo: 0,57.",
              tela("/fila", TRES), "table.fila", "table.fila tbody tr:nth-child(2)"),
             ("Quando dois pacientes estão muito críticos e com Csi tão próximos, os dois precisam de atendimento rápido. Use a fila como apoio e decida, com o seu olhar clínico, quem entra primeiro.",
              tela("/fila", TRES), "table.fila", "table.fila tbody tr:nth-child(-n+2)"),
-            ("O P1, com sinais normais, ficou em terceiro, com Csi igual a um. Ele é a melhor situação do grupo e pode aguardar, sempre com reavaliação.",
+            ("O P1, com sinais normais e sem alarme, ficou em terceiro, com Csi igual a um. Ele é a melhor situação do grupo e pode aguardar, sempre com reavaliação.",
              tela("/fila", TRES), "table.fila", "table.fila tbody tr:nth-child(3)"),
         ],
     },
     {
-        "titulo": "Passo 9 · Analisar um paciente: sinais abaixo do normal",
+        "titulo": "Passo 10 · Analisar um paciente: sinais abaixo do normal",
         "falas": [
             ("Para entender um resultado, clique no código do paciente. Vamos abrir o P3, com sinais abaixo do normal.",
              tela("/fila/P3", TRES), ".etapas, main h1, .resumo", "main h1"),
@@ -206,7 +234,7 @@ CENAS = [
         ],
     },
     {
-        "titulo": "Passo 10 · Analisar um paciente: sinais acima do normal",
+        "titulo": "Passo 11 · Analisar um paciente: sinais acima do normal",
         "falas": [
             ("Agora o P2, com sinais acima do normal.",
              tela("/fila/P2", TRES), ".etapas, main h1, .resumo", "main h1"),
@@ -221,7 +249,7 @@ CENAS = [
         ],
     },
     {
-        "titulo": "Passo 11 · Analisar um paciente: sinais normais",
+        "titulo": "Passo 12 · Analisar um paciente: sinais normais",
         "falas": [
             ("E o P1, com sinais normais.",
              tela("/fila/P1", TRES), ".etapas, main h1, .resumo", "main h1"),
@@ -232,7 +260,7 @@ CENAS = [
         ],
     },
     {
-        "titulo": "Passo 12 · A fila muda quando o grupo muda",
+        "titulo": "Passo 13 · A fila muda quando o grupo muda",
         "falas": [
             ("Um ponto importante: a fila compara os pacientes entre si.",
              tela("/fila", TRES), ".lead, table.fila", "table.fila"),
@@ -245,7 +273,7 @@ CENAS = [
         ],
     },
     {
-        "titulo": "Passo 13 · Mapa, planilha e outros recursos",
+        "titulo": "Passo 14 · Mapa, planilha e outros recursos",
         "falas": [
             ("No menu, Mapa de dispersão mostra os pacientes em um gráfico.",
              tela("/mapa", TRES), "main h1, .figura", '.menu a[href="/mapa"], .figura svg'),
@@ -253,6 +281,8 @@ CENAS = [
              tela("/mapa", TRES), ".figura", ".figura svg"),
             ("Logo abaixo do gráfico, uma tabela traz os mesmos números, para quem prefere ler ou usa leitor de tela.",
              tela("/mapa", TRES), ".figura figcaption, #cap-mapa, .tabela-rolavel", ".tabela-rolavel"),
+            ("Na mesma página, um exemplo com 300 pacientes simulados, 60 em cada nível de consciência, mostra como o método se comporta com muitos pacientes. Nenhum deles é real.",
+             tela("/mapa", TRES), "#t-simulado, #figura-simulada", None),
             ("Na fila, o botão Baixar a fila em CSV gera uma planilha para registro ou auditoria.",
              tela("/fila", TRES), "table.fila, main > .acoes", "main > .acoes .botao:first-child"),
             ("Se algum valor passar do limite do modelo, como uma pressão sistólica acima de 250, a ferramenta avisa e usa o valor do limite no cálculo.",
@@ -266,7 +296,7 @@ CENAS = [
         "falas": [
             ("Recapitulando: registre os sinais vitais, confira a fila de prioridade e abra cada paciente para entender o resultado.",
              "resumo", None, None),
-            ("Csi menor quer dizer atendimento mais urgente. Csi parecidos pedem o seu julgamento clínico.",
+            ("Sinal de alarme vem primeiro; depois, Csi menor quer dizer atendimento mais urgente. Csi parecidos pedem o seu julgamento clínico.",
              "resumo", None, None),
             ("A ferramenta organiza a informação, mas a decisão final é sempre da equipe de saúde. Bom trabalho!",
              "resumo", None, None),
@@ -284,7 +314,7 @@ TEXTO_CAPA = [
 TEXTO_RESUMO = [
     ("1", "Registre os sinais vitais e o nível de consciência."),
     ("2", "Veja a fila: a posição 1 é a mais urgente."),
-    ("3", "Csi menor = atendimento mais urgente."),
+    ("3", "Sinal de alarme ou Csi menor = mais urgente."),
     ("4", "Csi próximos: decida com o seu olhar clínico."),
     ("5", "Atualize os sinais a cada reavaliação."),
 ]

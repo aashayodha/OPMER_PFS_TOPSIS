@@ -62,6 +62,8 @@ def _app():
         if cfg.get("aviso"):
             html = html.replace('<div class="avisos" role="status">',
                                 f'<div class="avisos" role="status"><p class="aviso aviso--sucesso">{cfg["aviso"]}</p>', 1)
+        if cfg.get("idiomas"):
+            html = html.replace('<details class="prefs idiomas">', '<details class="prefs idiomas" open>')
         if cfg.get("prefs"):
             html = html.replace('<details class="prefs" id="preferencias" hidden>', '<details class="prefs" id="preferencias" open>')
         # Sem o script do app (evita foco/rascunho) e com o medidor de posições
@@ -69,7 +71,8 @@ def _app():
         seletores = json.dumps(cfg["seletores"])
         medidor = f"""<script>
         (function () {{
-          document.querySelector('.prefs') && (document.querySelector('.prefs').hidden = {'false' if cfg.get('prefs') else 'true'});
+          var prefs = document.getElementById('preferencias');
+          prefs && (prefs.hidden = {'false' if cfg.get('prefs') else 'true'});
           var out = {{}};
           {seletores}.forEach(function (sel) {{
             var r = null;
