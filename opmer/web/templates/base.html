@@ -119,6 +119,12 @@
       <p>{{ _('<strong>Ferramenta de apoio à decisão.</strong> Não substitui o julgamento clínico: considere sempre o contexto completo do paciente.') }}</p>
       <p>{{ _('Como citar:') }} <span lang="pt-BR">Silva, A. S., Santos, M. dos, &amp; Gomes, C. F. S. (2026). <cite>OPMER PFS-TOPSIS</cite>, v2.1.1.</span></p>
       <p>{{ _('O presente trabalho foi realizado com apoio da Coordenação de Aperfeiçoamento de Pessoal de Nível Superior – Brasil (CAPES) – Código de Financiamento 001.') }}</p>
+      <ul class="logos" aria-label="{{ _('Instituições dos autores e financiamento') }}">
+        <li><a href="https://www.uff.br/" aria-label="{{ _('Universidade Federal Fluminense (UFF)') }}"><img src="{{ url_for('static', filename='img/logo-uff.svg') }}" alt="{{ _('Universidade Federal Fluminense (UFF)') }}" width="213" height="64"></a></li>
+        <li><a href="https://producao.uff.br/" aria-label="{{ _('Programa de Pós-Graduação em Engenharia de Produção da UFF') }}"><img src="{{ url_for('static', filename='img/logo-ppgep-uff.png') }}" alt="{{ _('Programa de Pós-Graduação em Engenharia de Produção da UFF') }}" width="79" height="64"></a></li>
+        <li><a href="https://www.gov.br/capes/" aria-label="{{ _('CAPES – Coordenação de Aperfeiçoamento de Pessoal de Nível Superior') }}"><img src="{{ url_for('static', filename='img/logo-capes.png') }}" alt="{{ _('CAPES – Coordenação de Aperfeiçoamento de Pessoal de Nível Superior') }}" width="71" height="64"></a></li>
+      </ul>
+      <p class="nota-logos">{{ _('Os logotipos indicam a afiliação dos autores e o financiamento; não significam endosso das instituições ao uso clínico.') }}</p>
       <p>{{ _('© 2025–{ano} Antonio Sergio da Silva, Marcos dos Santos e Carlos Francisco Simões Gomes (Universidade Federal Fluminense e Instituto Prevent Senior). Código aberto sob a <a href="{licenca}">licença MIT</a>: pode ser usado, copiado e modificado, mantendo o aviso de direitos autorais.', ano=ano, licenca='https://github.com/aashayodha/OPMER_PFS_TOPSIS/blob/main/LICENSE') }}
         <a href="https://github.com/aashayodha/OPMER_PFS_TOPSIS">{{ _('Código-fonte no GitHub') }}</a> ·
         <a href="{{ url_for('acessibilidade') }}">{{ _('Declaração de acessibilidade') }}</a> ·

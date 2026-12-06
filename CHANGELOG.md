@@ -18,6 +18,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
   oito traduções e na documentação, como no artigo.
 - A página inicial informa o significado do nome: OPMER, *Older Patient Monitoring Emergency Response*.
 - Página Autores: nova biografia e nova foto de Marcos dos Santos, nas oito línguas.
+- Rodapé: logotipos oficiais da UFF, do Programa de Pós-Graduação em Engenharia de Produção da UFF e
+  da CAPES, com texto alternativo, links e aviso de que não indicam endosso ao uso clínico.
 
 ## [2.1.1] — 2026-12-03
 
