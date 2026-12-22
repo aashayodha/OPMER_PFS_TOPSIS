@@ -510,5 +510,10 @@
  "°C": "°C",
  "É uma ferramenta <strong>didática</strong>, um SaMD (software como dispositivo médico) para ensino e pesquisa, sem registro na Anvisa. Veja a <a href=\"{url}\">classificação regulatória</a>.": "C'est un outil <strong>pédagogique</strong>, un SaMD (logiciel dispositif médical) destiné à l'enseignement et à la recherche, non enregistré auprès de l'Anvisa. Voir la <a href=\"{url}\">classification réglementaire</a>.",
  "← Anterior na fila: {id}": "← Précédent dans la file : {id}",
- "↖ mais perto da melhor situação": "↖ plus proche de la meilleure situation"
+ "↖ mais perto da melhor situação": "↖ plus proche de la meilleure situation",
+ "Com sinal de alarme, os rótulos tranquilizadores de estado geral (normal ou próximo dos limites normais) e de risco (baixo ou muito baixo) são substituídos por um aviso. Os números do cálculo não mudam.": "En présence d'un signe d'alarme, les libellés rassurants de l'état général (normal ou proche des limites normales) et du risque (faible ou très faible) sont remplacés par un avertissement. Les valeurs calculées ne changent pas.",
+ "O sinal de alarme não depende da comparação entre pacientes: exige avaliação urgente, mesmo com um só paciente registrado ou com sinais iguais.": "Le signe d'alarme ne dépend pas de la comparaison entre patients : il exige une évaluation urgente, même avec un seul patient enregistré ou avec des signes identiques.",
+ "Pelo cálculo, que combina todos os sinais, o rótulo de estado geral ou de risco seria tranquilizador. Com sinal de alarme, esse rótulo não é usado.": "D'après le calcul, qui combine tous les signes, le libellé de l'état général ou du risque serait rassurant. En présence d'un signe d'alarme, ce libellé n'est pas utilisé.",
+ "alterado (sinal de alarme)": "altéré (signe d'alarme)",
+ "risco a avaliar (sinal de alarme)": "risque à évaluer (signe d'alarme)"
 }

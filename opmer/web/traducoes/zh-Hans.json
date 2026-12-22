@@ -510,5 +510,10 @@
  "°C": "°C",
  "É uma ferramenta <strong>didática</strong>, um SaMD (software como dispositivo médico) para ensino e pesquisa, sem registro na Anvisa. Veja a <a href=\"{url}\">classificação regulatória</a>.": "这是一个<strong>教学</strong>工具，即用于教学和研究的 SaMD（作为医疗器械的软件），未在 Anvisa 注册。请参阅<a href=\"{url}\">监管分类</a>。",
  "← Anterior na fila: {id}": "← 队列中的上一位：{id}",
- "↖ mais perto da melhor situação": "↖ 更接近最佳情况"
+ "↖ mais perto da melhor situação": "↖ 更接近最佳情况",
+ "Com sinal de alarme, os rótulos tranquilizadores de estado geral (normal ou próximo dos limites normais) e de risco (baixo ou muito baixo) são substituídos por um aviso. Os números do cálculo não mudam.": "出现预警信号时，总体状态（正常或接近正常范围）和风险（低或很低）的令人放心的标签会被替换为提示。计算所得数值不变。",
+ "O sinal de alarme não depende da comparação entre pacientes: exige avaliação urgente, mesmo com um só paciente registrado ou com sinais iguais.": "预警信号不取决于患者之间的比较：即使只登记了一名患者或各患者体征相同，也需要紧急评估。",
+ "Pelo cálculo, que combina todos os sinais, o rótulo de estado geral ou de risco seria tranquilizador. Com sinal de alarme, esse rótulo não é usado.": "计算会综合所有体征，得出的总体状态或风险标签可能显得令人放心。出现预警信号时，不使用该标签。",
+ "alterado (sinal de alarme)": "异常（预警信号）",
+ "risco a avaliar (sinal de alarme)": "风险待评估（预警信号）"
 }

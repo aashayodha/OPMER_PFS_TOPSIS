@@ -510,5 +510,10 @@
  "°C": "°C",
  "É uma ferramenta <strong>didática</strong>, um SaMD (software como dispositivo médico) para ensino e pesquisa, sem registro na Anvisa. Veja a <a href=\"{url}\">classificação regulatória</a>.": "Это <strong>учебный</strong> инструмент, SaMD (программное обеспечение как медицинское изделие) для обучения и исследований, не зарегистрированный в Anvisa. См. <a href=\"{url}\">регуляторную классификацию</a>.",
  "← Anterior na fila: {id}": "← Предыдущий в очереди: {id}",
- "↖ mais perto da melhor situação": "↖ ближе к наилучшей ситуации"
+ "↖ mais perto da melhor situação": "↖ ближе к наилучшей ситуации",
+ "Com sinal de alarme, os rótulos tranquilizadores de estado geral (normal ou próximo dos limites normais) e de risco (baixo ou muito baixo) são substituídos por um aviso. Os números do cálculo não mudam.": "При тревожном признаке успокаивающие оценки общего состояния (норма или близко к границам нормы) и риска (низкий или очень низкий) заменяются предупреждением. Рассчитанные числа не меняются.",
+ "O sinal de alarme não depende da comparação entre pacientes: exige avaliação urgente, mesmo com um só paciente registrado ou com sinais iguais.": "Тревожный признак не зависит от сравнения пациентов: он требует срочной оценки, даже если зарегистрирован только один пациент или показатели одинаковы.",
+ "Pelo cálculo, que combina todos os sinais, o rótulo de estado geral ou de risco seria tranquilizador. Com sinal de alarme, esse rótulo não é usado.": "По расчёту, который объединяет все показатели, оценка общего состояния или риска выглядела бы успокаивающей. При тревожном признаке такая оценка не используется.",
+ "alterado (sinal de alarme)": "нарушено (тревожный признак)",
+ "risco a avaliar (sinal de alarme)": "риск требует оценки (тревожный признак)"
 }

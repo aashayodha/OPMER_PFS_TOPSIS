@@ -39,6 +39,7 @@ class ResultadoPaciente:
     estado_geral: str
     risco: str
     incerteza: str
+    rotulo_trocado: bool      # o alarme substituiu um rótulo tranquilizador
 
 
 @dataclass(frozen=True)
@@ -71,11 +72,11 @@ def avaliar(pacientes: list[Paciente]) -> Avaliacao:
             paciente=p, matriz=m, mu=a[0], nu=a[1], eta=a[2],
             d_mais=t.d_mais, d_menos=t.d_menos, csi=t.csi,
             posicao=pos, posicao_csi=t.ranking, alertas=al,
-            estado_geral=classificacao.estado_geral(a[0]),
-            risco=classificacao.risco(a[1]),
-            incerteza=classificacao.incerteza(a[2]),
+            estado_geral=estado, risco=risco,
+            incerteza=classificacao.incerteza(a[2]), rotulo_trocado=trocado,
         )
         for p, m, a, t, pos, al in zip(pacientes, matrizes, agregados, topsis, posicoes, lista_alertas)
+        for estado, risco, trocado in [classificacao.rotulos(a[0], a[1], bool(al))]
     ]
     # Fila: menor posição primeiro; sem posição (Csi indefinido) ao final;
     # empates mantêm a ordem de chegada.

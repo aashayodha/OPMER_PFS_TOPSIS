@@ -14,6 +14,9 @@
   {% if r.posicao_csi and r.posicao_csi != r.posicao %}
   <p>{{ _('Por isso o paciente foi para o início da fila. Só pelo Csi, ficaria em {pos}º.', pos=r.posicao_csi) }}</p>
   {% endif %}
+  {% if r.rotulo_trocado %}
+  <p>{{ _('Pelo cálculo, que combina todos os sinais, o rótulo de estado geral ou de risco seria tranquilizador. Com sinal de alarme, esse rótulo não é usado.') }}</p>
+  {% endif %}
   <p><a href="{{ url_for('metodo') }}#alarmes">{{ _('Veja os critérios de alarme') }}</a></p>
 </div>
 {% endif %}

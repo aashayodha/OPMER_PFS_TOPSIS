@@ -6,6 +6,21 @@
 {% if not av.resultados %}
   <p>{{ _('Nenhum paciente registrado. <a href="{url}">Registre os sinais vitais e o nível de consciência</a> para montar a fila.', url=url_for('pacientes')) }}</p>
 {% elif not av.comparavel %}
+  {% set com_alarme = av.resultados|selectattr('alertas')|list %}
+  {% if com_alarme %}
+  <div class="aviso aviso--alarme">
+    <h2>{{ _('Sinais de alarme') }}</h2>
+    <ul>{% for r in com_alarme %}<li><a href="{{ url_for('detalhe', pid=r.paciente.id) }}">{{ r.paciente.id }}<span class="sr">{{ _(', ver detalhes') }}</span></a>: {{ textos_alarme(r)|join('; ') }}</li>{% endfor %}</ul>
+    <p>{{ _('O sinal de alarme não depende da comparação entre pacientes: exige avaliação urgente, mesmo com um só paciente registrado ou com sinais iguais.') }}
+    <a href="{{ url_for('metodo') }}#alarmes">{{ _('Veja os critérios de alarme') }}</a></p>
+  </div>
+  {% endif %}
+  {% if alertas %}
+  <div class="aviso aviso--info">
+    <h2>{{ _('Valores além do limite do modelo') }}</h2>
+    <ul>{% for a in alertas %}<li>{{ a }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
   <p class="aviso aviso--info">{{ _('A fila compara os pacientes entre si: é preciso registrar
   <strong>pelo menos dois pacientes com sinais vitais diferentes</strong>.') }}
   <a href="{{ url_for('pacientes') }}">{{ _('Registrar outro paciente') }}</a>.</p>

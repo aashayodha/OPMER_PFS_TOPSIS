@@ -234,3 +234,40 @@ def test_sinal_de_alarme_na_fila_detalhe_e_csv(cliente):
     assert "Posição pelo Csi" in csv and "Sinais de alarme" in csv
     en = cliente.get("/idioma/en-GB?volta=/fila", follow_redirects=True).get_data(as_text=True)
     assert "Oxygen saturation: very low, 84 %" in en
+
+
+def test_alarme_aparece_com_um_so_paciente(cliente):
+    registrar(cliente, {**NORMAL, "sato2": "70"})
+    principal = cliente.get("/fila").get_data(as_text=True).split("<main")[1]
+    assert 'class="aviso aviso--alarme"' in principal and 'href="/fila/P1"' in principal
+    assert "Saturação de oxigênio muito baixa: 70 %" in principal
+    assert "pelo menos dois pacientes" in principal
+    assert principal.index("aviso--alarme") < principal.index("pelo menos dois pacientes")
+
+
+def test_alarme_aparece_com_pacientes_identicos(cliente):
+    for _ in range(2):
+        registrar(cliente, {**NORMAL, "sato2": "70"})
+    principal = cliente.get("/fila").get_data(as_text=True).split("<main")[1]
+    assert principal.count("Saturação de oxigênio muito baixa: 70 %") == 2
+
+
+def test_um_paciente_sem_alarme_nao_mostra_aviso(cliente):
+    registrar(cliente, NORMAL)
+    assert "aviso--alarme" not in cliente.get("/fila").get_data(as_text=True)
+
+
+def test_rotulo_com_alarme_na_fila_detalhe_e_csv(cliente):
+    registrar(cliente, {**NORMAL, "sato2": "70"})
+    registrar(cliente, {**NORMAL, "fr": "18"})
+    for url in ("/fila", "/fila/P1", "/fila.csv"):
+        assert "alterado (sinal de alarme)" in cliente.get(url).get_data(as_text=True).lower(), url
+    assert "esse rótulo não é usado" in cliente.get("/fila/P1").get_data(as_text=True)
+    assert "esse rótulo não é usado" not in cliente.get("/fila/P2").get_data(as_text=True)
+
+
+def test_valor_extremo_entra_na_fila(cliente):
+    assert registrar(cliente, {**NORMAL, "fr": "60", "tc": "31"}).status_code == 302
+    html = cliente.get("/fila").get_data(as_text=True)
+    assert "Frequência respiratória muito alta: 60 rpm" in html
+    assert "foi avaliada como 50 rpm" in html and "foi avaliada como 32 °C" in html

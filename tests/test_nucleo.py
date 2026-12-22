@@ -312,3 +312,51 @@ def test_alerta_vai_para_o_inicio_da_fila():
 def test_posicao_com_alertas_empates():
     from opmer.nucleo.avaliacao import posicao_com_alertas
     assert posicao_com_alertas([1, 2, 2, 3, None], [False, True, True, False, True]) == [2, 1, 1, 3, None]
+
+
+# --- Segurança: rótulos, faixas aceitas -----------------------------------------
+
+@pytest.mark.parametrize("sinais", [
+    dict(sato2=70), dict(sato2=91), dict(pas=60, pad=40), dict(pas=230), dict(fr=6), dict(fr=30),
+    dict(fc=35), dict(fc=150), dict(tc=34.0), dict(snc=1), dict(snc=2), dict(snc=3),
+])
+def test_alarme_nunca_recebe_rotulo_tranquilizador(sinais):
+    from opmer.nucleo.classificacao import ESTADOS_TRANQUILIZADORES, RISCOS_TRANQUILIZADORES
+    assert ESTADOS_TRANQUILIZADORES == ("próximo dos limites normais", "normal")
+    assert RISCOS_TRANQUILIZADORES == ("risco muito baixo", "risco baixo")
+    r = avaliar([_p(**sinais), _p(id="N")]).por_id("X")
+    assert r.alertas
+    assert r.estado_geral not in ESTADOS_TRANQUILIZADORES
+    assert r.risco not in RISCOS_TRANQUILIZADORES
+
+
+def test_rotulo_trocado_nao_muda_os_numeros():
+    r = avaliar([_p(sato2=70), _p(id="N")]).por_id("X")
+    assert r.rotulo_trocado and r.mu >= 0.8                   # o cálculo, sozinho, diria "normal"
+    assert r.estado_geral == classificacao.ESTADO_COM_ALARME
+    assert r.risco == classificacao.RISCO_COM_ALARME
+
+
+def test_sem_alarme_ou_ja_critico_mantem_o_rotulo():
+    n = avaliar([_p(), _p(id="G", fr=24)]).por_id("X")
+    assert n.estado_geral == "normal" and not n.rotulo_trocado
+    assert classificacao.rotulos(0.1, 0.9, True) == ("muito crítico", "risco muito alto", False)
+
+
+@pytest.mark.parametrize("chave,valor", [("fr", "60"), ("tc", "31"), ("tc", "44,5"), ("pad", "170")])
+def test_valores_extremos_sao_aceitos_e_pesam_como_criticos(chave, valor):
+    from opmer.nucleo.pfn import UNIVERSOS, fora_do_universo
+    dados = {"snc": "4", "fr": "16", "sato2": "97", "fc": "80", "pas": "230", "pad": "80", "tc": "37"}
+    v = validar({**dados, chave: valor})[chave]
+    assert fora_do_universo(chave, v)
+    u = UNIVERSOS[chave]
+    assert list(calcular_pfn(chave, v)) == list(calcular_pfn(chave, u[0] if v < u[0] else u[-1]))
+    assert calcular_pfn(chave, v)[1] > 0.7
+
+
+@pytest.mark.parametrize("chave,valor", [("fr", "160"), ("tc", "3,7"), ("tc", "370"), ("pad", "800")])
+def test_erros_de_digitacao_continuam_barrados(chave, valor):
+    dados = {"snc": "4", "fr": "16", "sato2": "97", "fc": "80", "pas": "120", "pad": "80", "tc": "37"}
+    with pytest.raises(ErrosValidacao) as e:
+        validar({**dados, chave: valor})
+    assert set(e.value.erros) == {chave}

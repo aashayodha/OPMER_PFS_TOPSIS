@@ -5,6 +5,15 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Segurança do paciente
+- Um paciente com sinal de alarme não recebe mais rótulo tranquilizador: estado geral "normal" ou
+  "próximo dos limites normais" e risco "baixo" ou "muito baixo" dão lugar a um aviso. Os números
+  (μ, ν, η e Csi), os pesos e a ordem da fila não mudam.
+- A página da fila mostra os sinais de alarme mesmo com um só paciente ou com pacientes idênticos.
+- Faixas aceitas mais largas, para que valores extremos não deixem o paciente fora da fila:
+  frequência respiratória até 100 rpm, pressão diastólica até 200 mmHg e temperatura de 20 a 45 °C.
+  O que passa da faixa do modelo é avaliado no limite dele, com aviso na tela.
+
 ### Adicionado
 - Número do registro do programa no INPI (BR512026012772-6, versão 2.2.0) no rodapé, na página
   Autores, no README e no `CITATION.cff`, nos oito idiomas da interface.

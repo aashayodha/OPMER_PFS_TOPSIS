@@ -510,5 +510,10 @@
  "°C": "°C",
  "É uma ferramenta <strong>didática</strong>, um SaMD (software como dispositivo médico) para ensino e pesquisa, sem registro na Anvisa. Veja a <a href=\"{url}\">classificação regulatória</a>.": "هذه أداة <strong>تعليمية</strong>، أي SaMD (برمجيات بوصفها جهازًا طبيًا) للتعليم والبحث، غير مسجلة لدى Anvisa. راجع <a href=\"{url}\">التصنيف التنظيمي</a>.",
  "← Anterior na fila: {id}": "→ السابق في قائمة الانتظار: {id}",
- "↖ mais perto da melhor situação": "↖ أقرب إلى أفضل حالة"
+ "↖ mais perto da melhor situação": "↖ أقرب إلى أفضل حالة",
+ "Com sinal de alarme, os rótulos tranquilizadores de estado geral (normal ou próximo dos limites normais) e de risco (baixo ou muito baixo) são substituídos por um aviso. Os números do cálculo não mudam.": "عند وجود علامة إنذار، يُستبدل بالأوصاف المطمئنة للحالة العامة (طبيعي أو قريب من الحدود الطبيعية) وللخطر (منخفض أو منخفض جدًا) تنبيهٌ. ولا تتغير أرقام الحساب.",
+ "O sinal de alarme não depende da comparação entre pacientes: exige avaliação urgente, mesmo com um só paciente registrado ou com sinais iguais.": "لا تعتمد علامة الإنذار على المقارنة بين المرضى: فهي تستدعي تقييمًا عاجلًا، حتى مع تسجيل مريض واحد فقط أو عند تطابق العلامات.",
+ "Pelo cálculo, que combina todos os sinais, o rótulo de estado geral ou de risco seria tranquilizador. Com sinal de alarme, esse rótulo não é usado.": "وفقًا للحساب الذي يجمع كل العلامات، سيكون وصف الحالة العامة أو الخطر مطمئنًا. عند وجود علامة إنذار، لا يُستخدم هذا الوصف.",
+ "alterado (sinal de alarme)": "متغيّر (علامة إنذار)",
+ "risco a avaliar (sinal de alarme)": "خطر يحتاج إلى تقييم (علامة إنذار)"
 }

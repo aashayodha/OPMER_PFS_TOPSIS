@@ -126,7 +126,8 @@ def textos_da_interface() -> set[str]:
     for modulo in (paciente, alertas):
         textos.update(v for k, v in vars(modulo).items() if k.startswith("MSG_"))
     textos.update((*classificacao.CATEGORIAS_POSITIVO, *classificacao.CATEGORIAS_NEGATIVO,
-                   *classificacao.CATEGORIAS_NEUTRO, classificacao.FORA_DA_ESCALA))
+                   *classificacao.CATEGORIAS_NEUTRO, classificacao.FORA_DA_ESCALA,
+                   classificacao.ESTADO_COM_ALARME, classificacao.RISCO_COM_ALARME))
     return {t for t in textos if t}
 
 

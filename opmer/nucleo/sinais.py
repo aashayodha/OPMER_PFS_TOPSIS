@@ -4,6 +4,10 @@ Cada sinal tem: identificador interno, nome, sigla, unidade, faixa aceita
 no formulário, passo, faixa de normalidade (texto) e uma explicação curta.
 Esta é a única fonte desses dados: formulários, tabelas, CSV e cálculos
 leem daqui, para que nada fique inconsistente entre telas.
+
+A faixa aceita só barra erros de digitação: é mais larga que a do modelo fuzzy,
+para que um paciente em estado extremo nunca fique fora da fila. Valores além da
+faixa do modelo são avaliados no limite dele, com aviso na tela (ver pfn.py).
 """
 
 from __future__ import annotations
@@ -50,7 +54,7 @@ SINAIS: tuple[SinalVital, ...] = (
     ),
     SinalVital(
         "fr", "Frequência respiratória", "FR", "respirações por minuto", "rpm",
-        0, 50, 1, "12 a 20 rpm",
+        0, 100, 1, "12 a 20 rpm",
         "Número de respirações em um minuto.",
         "Contar os movimentos do tórax por 60 segundos ou usar monitor.",
         "Frequência Respiratória (FR)",
@@ -80,14 +84,14 @@ SINAIS: tuple[SinalVital, ...] = (
     ),
     SinalVital(
         "pad", "Pressão arterial diastólica", "PAD", "milímetros de mercúrio", "mmHg",
-        0, 150, 1, "70 a 80 mmHg",
+        0, 200, 1, "70 a 80 mmHg",
         "Pressão nas artérias quando o coração relaxa.",
         "Esfigmomanômetro (manguito).",
         "Pressão Arterial Diastólica (PAD)",
     ),
     SinalVital(
         "tc", "Temperatura corporal", "TC", "graus Celsius", "°C",
-        32.0, 43.0, 0.1, "36,0 a 38,0 °C",
+        20.0, 45.0, 0.1, "36,0 a 38,0 °C",
         "Grau de calor do corpo.",
         "Termômetro digital ou infravermelho (axila, ouvido, testa).",
         "Temperatura Corporal (TC)",
