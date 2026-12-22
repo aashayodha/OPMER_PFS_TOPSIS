@@ -5,6 +5,10 @@ type: software
 version: 2.2.0
 date-released: 2026-12-06
 license: MIT
+identifiers:
+  - type: other
+    value: "BR512026012772-6"
+    description: "Registro de programa de computador no INPI (Brasil), versão 2.2.0"
 authors:
   - family-names: Silva
     given-names: Antonio Sergio da

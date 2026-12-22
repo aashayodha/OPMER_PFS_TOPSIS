@@ -6,6 +6,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ## [Não lançado]
 
 ### Adicionado
+- Número do registro do programa no INPI (BR512026012772-6, versão 2.2.0) no rodapé, na página
+  Autores, no README e no `CITATION.cff`, nos oito idiomas da interface.
 - Página **Tutorial em vídeo** (menu e página inicial): vídeo narrado de cerca de 11 minutos, com
   legendas, capa, transcrição completa e link para baixar. O vídeo é servido pelo próprio
   aplicativo, sem serviços de terceiros. `tutorial/gerar_video.py` passa a gerar também as

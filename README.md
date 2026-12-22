@@ -124,3 +124,6 @@ falhas de segurança, veja [`SECURITY.md`](SECURITY.md). O histórico de versõe
 ## Licença
 
 [MIT](LICENSE) © 2025-2026 Antonio Sergio da Silva, Marcos dos Santos e Carlos Francisco Simões Gomes.
+
+Programa de computador registrado no INPI sob o nº BR512026012772-6 (versão 2.2.0), com certificado de
+22/12/2026. O registro não equivale a autorização da Anvisa para uso clínico.
