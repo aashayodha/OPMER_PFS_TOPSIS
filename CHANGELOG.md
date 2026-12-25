@@ -3,6 +3,12 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o
 [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.3.1] — 2026-12-25
+
+### Adicionado
+- `LICENSE.txt`: cópia da licença MIT com o nome de arquivo exigido por revistas científicas. O conteúdo
+  é igual ao de `LICENSE`. O cálculo e a interface não mudam.
+
 ## [2.3.0] — 2026-12-25
 
 ### Segurança do paciente
