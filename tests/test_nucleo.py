@@ -88,7 +88,7 @@ def _limitar(valor, variavel_fuzzy):
 
 def _fluxo_original(registros, corrigido=True):
     objs = _objetos_originais()
-    pesos = np.array([0.3384, 0.2413, 0.0123, 0.2057, 0.0902, 0.1054, 0.0087])
+    pesos = np.array([0.3384, 0.2413, 0.0123, 0.2057, 0.0902, 0.1054, 0.0067])  # temperatura: 0,0087 no original, corrigido em 2026-12
     linhas = []
     for pid, valores in registros:
         m = np.vstack([
@@ -205,9 +205,9 @@ def test_ranking_denso_com_empates():
     assert ranking_denso([0.5, 0.2, 0.5, None, 0.9]) == [2, 1, 2, None, 3]
 
 
-def test_pesos_somam_aproximadamente_um():
+def test_pesos_somam_um():
     from opmer.nucleo.agregacao import VETOR_PESOS
-    assert VETOR_PESOS.sum() == pytest.approx(1.0, abs=0.005)
+    assert VETOR_PESOS.sum() == pytest.approx(1.0, abs=1e-9)
 
 
 @pytest.mark.parametrize("valor,esperado", [
@@ -234,7 +234,7 @@ def test_validacao_mensagens_por_campo():
 
 def test_agregar_matriz_identidade_de_pesos():
     m = np.tile([1.0, 0.0, 0.0], (7, 1))
-    assert agregar(m)[0] == pytest.approx(1.002, abs=1e-9)
+    assert agregar(m)[0] == pytest.approx(1.0, abs=1e-9)
 
 
 def test_topsis_paciente_pior_fica_em_primeiro():

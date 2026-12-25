@@ -5,7 +5,10 @@ Reproduz a antiga página "2_Sinais_Vitais_Agregados.py": cada linha da matriz
 em um único trio (μ, ν, η) por paciente.
 
 Pesos definidos pelo método MPSI-MARA (Gligorić et al., 2022) e validados
-por médicos emergencistas.
+por médicos emergencistas. A soma é exatamente 1.
+
+Correção de 2026-12 (versão 2.3.2): o peso da temperatura estava 0,0087 no
+aplicativo original. O valor publicado é 0,0067 (doi 10.59254/sbpo-2025-212614).
 """
 
 from __future__ import annotations
@@ -20,7 +23,7 @@ PESOS: dict[str, float] = {
     "fc": 0.2057,
     "pas": 0.0902,
     "pad": 0.1054,
-    "tc": 0.0087,
+    "tc": 0.0067,
 }
 
 VETOR_PESOS = np.array(list(PESOS.values()))

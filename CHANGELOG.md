@@ -3,6 +3,14 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o
 [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [2.3.2] — 2026-12-25
+
+### Corrigido
+- Peso da temperatura corporal: 0,0067, como publicado no SBPO 2025
+  (doi 10.59254/sbpo-2025-212614), no lugar de 0,0087. Os sete pesos agora somam exatamente 1. Na
+  amostra de 300 pacientes, a mudança máxima foi de 0,0011 no Csi e de 2 posições na fila; os sinais de
+  alarme não mudam.
+
 ## [2.3.1] — 2026-12-25
 
 ### Adicionado
