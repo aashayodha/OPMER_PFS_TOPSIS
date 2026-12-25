@@ -3,7 +3,7 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o
 [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
+## [2.3.0] — 2026-12-25
 
 ### Segurança do paciente
 - Um paciente com sinal de alarme não recebe mais rótulo tranquilizador: estado geral "normal" ou
@@ -15,6 +15,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
   O que passa da faixa do modelo é avaliado no limite dele, com aviso na tela.
 
 ### Adicionado
+- `README.en.md`: documentação em inglês, com um exemplo de uso do cálculo em Python e um glossário
+  dos nomes em português usados no código.
 - Número do registro do programa no INPI (BR512026012772-6, versão 2.2.0) no rodapé, na página
   Autores, no README e no `CITATION.cff`, nos oito idiomas da interface.
 - Página **Tutorial em vídeo** (menu e página inicial): vídeo narrado de cerca de 11 minutos, com

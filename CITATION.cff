@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Se usar este software, cite-o como abaixo."
 title: "OPMER PFS-TOPSIS: triagem no pronto-atendimento por sinais vitais e nível de consciência"
 type: software
-version: 2.2.0
-date-released: 2026-12-06
+version: 2.3.0
+date-released: 2026-12-25
 license: MIT
 identifiers:
   - type: other
